@@ -1,0 +1,1395 @@
+<title>Vault Bridge Dev Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single-column document, max-width 860px, clear section rhythm */
+:root {
+  --bg: #fafaf8;
+  --fg: #1a1a1f;
+  --fg-muted: #5c5c66;
+  --surface: #f0efe9;
+  --surface-raised: #ffffff;
+  --border: #d8d6ce;
+  --accent: #6c5ce7;
+  --accent-soft: rgba(108, 92, 231, 0.10);
+  --accent-text: #5a4bd4;
+  --gold: #d4940a;
+  --gold-soft: rgba(212, 148, 10, 0.10);
+  --green: #16a34a;
+  --green-soft: rgba(22, 163, 74, 0.08);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.08);
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.08);
+  --code-bg: #f3f2ed;
+  --code-fg: #3d3d45;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  --sprint-1: #6c5ce7;
+  --sprint-2: #d4940a;
+  --sprint-3: #16a34a;
+  --sprint-4: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111114;
+    --fg: #e4e4e8;
+    --fg-muted: #9a9aa6;
+    --surface: #1c1c22;
+    --surface-raised: #232329;
+    --border: #33333d;
+    --accent: #9b8cf0;
+    --accent-soft: rgba(155, 140, 240, 0.12);
+    --accent-text: #b0a3f5;
+    --gold: #f0b830;
+    --gold-soft: rgba(240, 184, 48, 0.12);
+    --green: #4ade80;
+    --green-soft: rgba(74, 222, 128, 0.10);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.10);
+    --blue: #60a5fa;
+    --blue-soft: rgba(96, 165, 250, 0.10);
+    --code-bg: #1a1a20;
+    --code-fg: #c8c8d0;
+    --sprint-1: #9b8cf0;
+    --sprint-2: #f0b830;
+    --sprint-3: #4ade80;
+    --sprint-4: #60a5fa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111114;
+  --fg: #e4e4e8;
+  --fg-muted: #9a9aa6;
+  --surface: #1c1c22;
+  --surface-raised: #232329;
+  --border: #33333d;
+  --accent: #9b8cf0;
+  --accent-soft: rgba(155, 140, 240, 0.12);
+  --accent-text: #b0a3f5;
+  --gold: #f0b830;
+  --gold-soft: rgba(240, 184, 48, 0.12);
+  --green: #4ade80;
+  --green-soft: rgba(74, 222, 128, 0.10);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.10);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.10);
+  --code-bg: #1a1a20;
+  --code-fg: #c8c8d0;
+  --sprint-1: #9b8cf0;
+  --sprint-2: #f0b830;
+  --sprint-3: #4ade80;
+  --sprint-4: #60a5fa;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+* { box-sizing: border-box; }
+
+/* Header */
+.header {
+  padding-block: 40px 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.header-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 12px;
+}
+.header h1 {
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+.header-sub {
+  font-size: 16px;
+  color: var(--fg-muted);
+  line-height: 1.5;
+  max-width: 600px;
+}
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+}
+.header-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Section headings */
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 48px 0 20px;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 32px 0 12px;
+}
+h4 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 24px 0 8px;
+}
+
+/* Tech stack grid */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 16px 0 32px;
+}
+.stack-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.stack-card-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 6px;
+}
+.stack-card-value {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.stack-card-value code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Sprint timeline */
+.timeline {
+  display: flex;
+  gap: 0;
+  margin: 20px 0 36px;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 8px;
+}
+.timeline-seg {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Sprint sections */
+.sprint {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.sprint-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--surface);
+  cursor: pointer;
+  user-select: none;
+}
+.sprint-header:hover { background: var(--surface-raised); }
+.sprint-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sprint-header h3 {
+  margin: 0;
+  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+}
+.sprint-days {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-muted);
+  flex-shrink: 0;
+}
+.sprint-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--fg-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.sprint[open] .sprint-chevron { transform: rotate(180deg); }
+.sprint-body {
+  padding: 4px 20px 24px;
+  display: none;
+}
+.sprint[open] .sprint-body { display: block; }
+
+/* Task lists */
+.task-section {
+  margin-top: 16px;
+}
+.task-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.task-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+ul.tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+ul.tasks li {
+  font-size: 14px;
+  line-height: 1.5;
+  padding-left: 22px;
+  position: relative;
+}
+ul.tasks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+ul.tasks li code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* File tree */
+.file-tree {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin: 12px 0 20px;
+}
+.file-tree pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--code-fg);
+  white-space: pre;
+}
+.file-tree .dir { color: var(--accent-text); font-weight: 500; }
+.file-tree .file { color: var(--fg-muted); }
+.file-tree .comment { color: var(--fg-muted); opacity: 0.6; font-style: italic; }
+
+/* API table */
+.api-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+table.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.api-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  background: var(--surface);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+table.api-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.api-table tr:last-child td { border-bottom: none; }
+table.api-table code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.method {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.method-get { background: var(--green-soft); color: var(--green); }
+.method-post { background: var(--blue-soft); color: var(--blue); }
+.method-put { background: var(--gold-soft); color: var(--gold); }
+.method-delete { background: var(--red-soft); color: var(--red); }
+
+/* Code blocks */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 12px 0 20px;
+  position: relative;
+}
+.code-block-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.code-block pre {
+  margin: 0;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--code-fg);
+  white-space: pre;
+}
+.code-block .kw { color: var(--accent-text); }
+.code-block .str { color: var(--green); }
+.code-block .cmt { color: var(--fg-muted); opacity: 0.7; }
+.code-block .num { color: var(--gold); }
+
+/* Env var list */
+.env-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 24px;
+}
+.env-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 14px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.env-key {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-text);
+  flex-shrink: 0;
+  min-width: 180px;
+}
+.env-desc {
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+.env-required {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--red);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  .env-row { flex-direction: column; gap: 2px; }
+  .env-key { min-width: 0; }
+}
+
+/* Detail box */
+.detail-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0 24px;
+}
+.detail-box h4 { margin-top: 0; }
+
+/* Inline highlights */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.tag-gold {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.tag-green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+/* Collapsible sections */
+details.section-details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 12px 0 20px;
+  overflow: hidden;
+}
+details.section-details summary {
+  padding: 12px 16px;
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+details.section-details summary::-webkit-details-marker { display: none; }
+details.section-details summary::before {
+  content: '\25B6';
+  font-size: 10px;
+  color: var(--fg-muted);
+  transition: transform 0.15s ease;
+}
+details.section-details[open] summary::before { transform: rotate(90deg); }
+details.section-details .details-body {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Algorithm steps */
+ol.algo {
+  padding-left: 0;
+  counter-reset: algo;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+ol.algo li {
+  counter-increment: algo;
+  font-size: 14px;
+  line-height: 1.55;
+  padding-left: 32px;
+  position: relative;
+}
+ol.algo li::before {
+  content: counter(algo);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ol.algo li code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+p { margin: 0 0 12px; max-width: 65ch; }
+p code, li code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">Engineering Specification</div>
+  <h1>Vault Bridge</h1>
+  <p class="header-sub">
+    Organize Obsidian vaults stored on Dropbox using Claude API for LLM-powered categorization of 500-1000 notes in English and Gujarati.
+  </p>
+  <div class="header-meta">
+    <span>14-day MVP</span>
+    <span>4 sprints</span>
+    <span>~500-1000 notes</span>
+    <span>EN + GU</span>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<h2>Tech Stack</h2>
+<div class="stack-grid">
+  <div class="stack-card">
+    <div class="stack-card-label">Backend</div>
+    <div class="stack-card-value">
+      Python 3.12, <code>FastAPI</code>, <code>Celery</code> + Redis broker, <code>SQLAlchemy</code> async, Alembic
+    </div>
+  </div>
+  <div class="stack-card">
+    <div class="stack-card-label">Frontend</div>
+    <div class="stack-card-value">
+      React 18, TypeScript, <code>Vite</code>, <code>Tailwind CSS v4</code>, React Router
+    </div>
+  </div>
+  <div class="stack-card">
+    <div class="stack-card-label">Database</div>
+    <div class="stack-card-value">
+      <code>PostgreSQL 16</code>, <code>Redis 7</code>
+    </div>
+  </div>
+  <div class="stack-card">
+    <div class="stack-card-label">APIs</div>
+    <div class="stack-card-value">
+      Dropbox API v2 (OAuth2), Anthropic Claude API (<code>claude-sonnet-4-20250514</code>)
+    </div>
+  </div>
+  <div class="stack-card">
+    <div class="stack-card-label">Deployment</div>
+    <div class="stack-card-value">
+      <code>Docker Compose</code> (local), Railway / Render (prod)
+    </div>
+  </div>
+  <div class="stack-card">
+    <div class="stack-card-label">Testing</div>
+    <div class="stack-card-value">
+      <code>pytest</code> + <code>httpx</code> (backend), <code>Vitest</code> + Testing Library (frontend)
+    </div>
+  </div>
+</div>
+
+<!-- SPRINT TIMELINE -->
+<h2>Sprint Plan</h2>
+<p>Two-week MVP divided into four focused sprints. Each sprint builds on the previous one, culminating in a deployable product.</p>
+
+<div class="timeline">
+  <div class="timeline-seg" style="background: var(--sprint-1);" title="Sprint 1: Days 1-3"></div>
+  <div class="timeline-seg" style="background: var(--sprint-2);" title="Sprint 2: Days 4-7"></div>
+  <div class="timeline-seg" style="background: var(--sprint-3);" title="Sprint 3: Days 8-11"></div>
+  <div class="timeline-seg" style="background: var(--sprint-4);" title="Sprint 4: Days 12-14"></div>
+</div>
+
+<!-- SPRINT 1 -->
+<div class="sprint" open>
+  <div class="sprint-header" onclick="this.parentElement.toggleAttribute('open')">
+    <div class="sprint-dot" style="background: var(--sprint-1);"></div>
+    <h3>Sprint 1: Foundation</h3>
+    <span class="sprint-days">Days 1 - 3</span>
+    <svg class="sprint-chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
+  </div>
+  <div class="sprint-body">
+    <div class="task-section">
+      <div class="task-section-label" style="color: var(--sprint-1);">Backend</div>
+      <ul class="tasks">
+        <li>Project scaffolding: FastAPI app structure, <code>uv</code> for dependency management, Docker Compose with Postgres + Redis services</li>
+        <li>Database models + Alembic migrations: <code>users</code>, <code>vaults</code>, <code>notes</code>, <code>suggestions</code>, <code>processing_jobs</code></li>
+        <li>Auth setup: session-based authentication for MVP (JWT migration planned post-MVP)</li>
+        <li>Dropbox OAuth2 flow: connect endpoint, token storage with encryption, automatic token refresh</li>
+        <li>Dropbox file operations service: list folders, read <code>.md</code> files, write <code>.md</code> files with conflict detection</li>
+      </ul>
+    </div>
+    <div class="task-section">
+      <div class="task-section-label" style="color: var(--sprint-1);">Frontend</div>
+      <ul class="tasks">
+        <li>Vite + React + TypeScript + Tailwind scaffolding with path aliases and shared types</li>
+        <li>Routing setup: <code>/</code>, <code>/connect</code>, <code>/vault</code>, <code>/dashboard</code>, <code>/review</code>, <code>/settings</code></li>
+        <li>Onboarding flow: welcome screen, Dropbox OAuth redirect, callback handler with error states</li>
+        <li>Vault folder picker component: browse Dropbox directory tree, select vault folder, confirm selection</li>
+      </ul>
+    </div>
+
+    <h4>Sprint 1 File Tree</h4>
+    <div class="file-tree"><pre><span class="dir">vault-bridge/</span>
+<span class="dir">  backend/</span>
+<span class="file">    pyproject.toml</span>
+<span class="file">    Dockerfile</span>
+<span class="dir">    app/</span>
+<span class="file">      __init__.py</span>
+<span class="file">      main.py</span>              <span class="comment"># FastAPI app, CORS, lifespan</span>
+<span class="file">      config.py</span>             <span class="comment"># Pydantic settings</span>
+<span class="file">      database.py</span>           <span class="comment"># Async SQLAlchemy engine + session</span>
+<span class="dir">      models/</span>
+<span class="file">        __init__.py</span>
+<span class="file">        user.py</span>
+<span class="file">        vault.py</span>
+<span class="file">        note.py</span>
+<span class="file">        suggestion.py</span>
+<span class="file">        processing_job.py</span>
+<span class="dir">      routers/</span>
+<span class="file">        auth.py</span>
+<span class="file">        dropbox.py</span>
+<span class="dir">      services/</span>
+<span class="file">        dropbox_client.py</span>  <span class="comment"># OAuth + file ops</span>
+<span class="dir">    alembic/</span>
+<span class="file">      alembic.ini</span>
+<span class="file">      env.py</span>
+<span class="dir">      versions/</span>
+<span class="dir">  frontend/</span>
+<span class="file">    package.json</span>
+<span class="file">    vite.config.ts</span>
+<span class="file">    tailwind.config.ts</span>
+<span class="file">    tsconfig.json</span>
+<span class="dir">    src/</span>
+<span class="file">      App.tsx</span>
+<span class="file">      main.tsx</span>
+<span class="dir">      pages/</span>
+<span class="file">        Welcome.tsx</span>
+<span class="file">        Connect.tsx</span>
+<span class="file">        DropboxCallback.tsx</span>
+<span class="dir">      components/</span>
+<span class="file">        FolderPicker.tsx</span>
+<span class="dir">      lib/</span>
+<span class="file">        api.ts</span>            <span class="comment"># Fetch wrapper</span>
+<span class="file">  docker-compose.yml</span>
+<span class="file">  .env.example</span></pre></div>
+  </div>
+</div>
+
+<!-- SPRINT 2 -->
+<div class="sprint">
+  <div class="sprint-header" onclick="this.parentElement.toggleAttribute('open')">
+    <div class="sprint-dot" style="background: var(--sprint-2);"></div>
+    <h3>Sprint 2: Core Pipeline</h3>
+    <span class="sprint-days">Days 4 - 7</span>
+    <svg class="sprint-chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
+  </div>
+  <div class="sprint-body">
+    <div class="task-section">
+      <div class="task-section-label" style="color: var(--sprint-2);">Backend</div>
+      <ul class="tasks">
+        <li>Vault scanner service: read all <code>.md</code> files recursively, extract YAML frontmatter, compute SHA-256 content hash for incremental processing</li>
+        <li>Note ingestion: store note metadata + raw content in DB, detect language (English vs Gujarati) via Unicode script analysis</li>
+        <li>Claude API integration service: structured prompts using <code>claude-sonnet-4-20250514</code> with JSON mode for categorization</li>
+        <li>Prompt engineering: language-aware detection, tag suggestion (5-8 per note), wikilink suggestion, 2-sentence summary generation</li>
+        <li>Celery task for batch categorization: process notes in batches of 10, track progress per job, handle partial failures</li>
+        <li>Suggestion storage: tags, wikilinks, summaries, and per-suggestion confidence scores (0.0 - 1.0)</li>
+      </ul>
+    </div>
+    <div class="task-section">
+      <div class="task-section-label" style="color: var(--sprint-2);">Frontend</div>
+      <ul class="tasks">
+        <li>Dashboard screen: note count, language breakdown (EN/GU pie), tag cloud preview, "Start Categorization" action</li>
+        <li>Processing status screen: progress bar with percentage, current stage indicator, estimated time remaining</li>
+        <li>WebSocket or polling for real-time progress updates from Celery jobs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SPRINT 3 -->
+<div class="sprint">
+  <div class="sprint-header" onclick="this.parentElement.toggleAttribute('open')">
+    <div class="sprint-dot" style="background: var(--sprint-3);"></div>
+    <h3>Sprint 3: Review Queue</h3>
+    <span class="sprint-days">Days 8 - 11</span>
+    <svg class="sprint-chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
+  </div>
+  <div class="sprint-body">
+    <div class="task-section">
+      <div class="task-section-label" style="color: var(--sprint-3);">Backend</div>
+      <ul class="tasks">
+        <li>Review queue API: get next pending suggestion, approve/reject/edit with audit trail</li>
+        <li>Bulk approve endpoint: accept all suggestions above a given confidence threshold</li>
+        <li>Non-destructive markdown writer: update YAML frontmatter, append <code>## Related Notes</code> wikilinks section</li>
+        <li>Dropbox write-back service: update <code>.md</code> file content with Dropbox revision tracking for conflict avoidance</li>
+        <li>Idempotent merge logic: handle re-processing gracefully, skip already-applied suggestions</li>
+      </ul>
+    </div>
+    <div class="task-section">
+      <div class="task-section-label" style="color: var(--sprint-3);">Frontend</div>
+      <ul class="tasks">
+        <li>Review queue screen (core UX): note card with markdown content preview, tag chips, wikilink suggestions, approve/reject/edit actions</li>
+        <li>Tag editing: remove suggested chips, add custom tags via autocomplete, reorder</li>
+        <li>Wikilink editing: remove suggestions, adjust confidence threshold slider, preview linked note title</li>
+        <li>Swipe gestures for approve/reject on mobile (touch-friendly card interface)</li>
+        <li>Progress indicator: "Note 47 of 312", skip/back navigation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SPRINT 4 -->
+<div class="sprint">
+  <div class="sprint-header" onclick="this.parentElement.toggleAttribute('open')">
+    <div class="sprint-dot" style="background: var(--sprint-4);"></div>
+    <h3>Sprint 4: Polish + Deploy</h3>
+    <span class="sprint-days">Days 12 - 14</span>
+    <svg class="sprint-chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
+  </div>
+  <div class="sprint-body">
+    <ul class="tasks">
+      <li>Settings screen: Anthropic API key input, batch size slider, language preference, confidence threshold default</li>
+      <li>Error handling + retry logic: Dropbox 429 rate limits (exponential backoff), Claude API 529 overload, network failures</li>
+      <li>Loading states + skeleton screens for all data-dependent views</li>
+      <li>Mobile responsive testing + viewport fixes across all screens</li>
+      <li>Docker production build: multi-stage Dockerfile, Nginx for frontend, Gunicorn + Uvicorn workers for backend</li>
+      <li>Deploy to Railway/Render: Postgres + Redis add-ons, environment configuration, health checks</li>
+      <li>Custom domain setup + TLS</li>
+      <li>Basic monitoring: <code>/health</code> endpoint, structured JSON logging, error alerting</li>
+    </ul>
+  </div>
+</div>
+
+<!-- DATABASE MODELS -->
+<h2>Database Models</h2>
+
+<div class="code-block">
+  <div class="code-block-label">models/note.py</div>
+<pre><span class="kw">class</span> User(Base):
+    __tablename__ = <span class="str">"users"</span>
+    id: Mapped[int]             <span class="cmt"># primary key</span>
+    email: Mapped[str]
+    dropbox_access_token: Mapped[str | None]
+    dropbox_refresh_token: Mapped[str | None]
+    dropbox_token_expiry: Mapped[datetime | None]
+    created_at: Mapped[datetime]
+
+<span class="kw">class</span> Vault(Base):
+    __tablename__ = <span class="str">"vaults"</span>
+    id: Mapped[int]
+    user_id: Mapped[int]        <span class="cmt"># FK -> users.id</span>
+    dropbox_path: Mapped[str]   <span class="cmt"># e.g. "/Apps/Obsidian/MyVault"</span>
+    name: Mapped[str]
+    last_scanned_at: Mapped[datetime | None]
+
+<span class="kw">class</span> Note(Base):
+    __tablename__ = <span class="str">"notes"</span>
+    id: Mapped[int]
+    vault_id: Mapped[int]       <span class="cmt"># FK -> vaults.id</span>
+    dropbox_path: Mapped[str]   <span class="cmt"># relative path within vault</span>
+    title: Mapped[str]
+    content_hash: Mapped[str]   <span class="cmt"># SHA-256 for change detection</span>
+    language: Mapped[str]       <span class="cmt"># "en" | "gu"</span>
+    frontmatter: Mapped[dict]   <span class="cmt"># existing YAML frontmatter as JSON</span>
+    raw_content: Mapped[str]
+    last_synced_at: Mapped[datetime]
+
+<span class="kw">class</span> Suggestion(Base):
+    __tablename__ = <span class="str">"suggestions"</span>
+    id: Mapped[int]
+    note_id: Mapped[int]        <span class="cmt"># FK -> notes.id</span>
+    job_id: Mapped[int]         <span class="cmt"># FK -> processing_jobs.id</span>
+    type: Mapped[str]           <span class="cmt"># "tag" | "wikilink" | "summary"</span>
+    value: Mapped[str]          <span class="cmt"># tag name, [[link]], or summary text</span>
+    confidence: Mapped[float]   <span class="cmt"># 0.0 - 1.0</span>
+    status: Mapped[str]         <span class="cmt"># "pending" | "approved" | "rejected"</span>
+    applied_at: Mapped[datetime | None]
+
+<span class="kw">class</span> ProcessingJob(Base):
+    __tablename__ = <span class="str">"processing_jobs"</span>
+    id: Mapped[int]
+    vault_id: Mapped[int]       <span class="cmt"># FK -> vaults.id</span>
+    status: Mapped[str]         <span class="cmt"># "queued"|"scanning"|"categorizing"|"done"|"failed"</span>
+    total_notes: Mapped[int]
+    processed_notes: Mapped[int]
+    error_message: Mapped[str | None]
+    started_at: Mapped[datetime | None]
+    completed_at: Mapped[datetime | None]</pre>
+</div>
+
+<!-- API ENDPOINTS -->
+<h2>API Endpoints</h2>
+
+<h3>Authentication</h3>
+<div class="api-table-wrap">
+<table class="api-table">
+  <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/auth/login</code></td>
+      <td>Create session. Body: <code>{ email, password }</code>. Returns session cookie.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/auth/logout</code></td>
+      <td>Destroy session. Clears cookie.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Dropbox Integration</h3>
+<div class="api-table-wrap">
+<table class="api-table">
+  <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="method method-get">GET</span></td>
+      <td><code>/dropbox/connect</code></td>
+      <td>Initiate OAuth2. Redirects to Dropbox authorization page with PKCE challenge.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-get">GET</span></td>
+      <td><code>/dropbox/callback</code></td>
+      <td>OAuth2 callback. Exchanges code for tokens, stores encrypted, redirects to vault picker.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-get">GET</span></td>
+      <td><code>/dropbox/folders</code></td>
+      <td>List folders in user's Dropbox. Query: <code>?path=/</code>. Returns folder tree for vault selection.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Vault Management</h3>
+<div class="api-table-wrap">
+<table class="api-table">
+  <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/vaults</code></td>
+      <td>Register a vault. Body: <code>{ dropbox_path, name }</code>. Creates vault record.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/vaults/{id}/scan</code></td>
+      <td>Scan vault for .md files. Enqueues Celery task for file discovery and ingestion.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-get">GET</span></td>
+      <td><code>/vaults/{id}/stats</code></td>
+      <td>Vault statistics: note count, language breakdown, tag distribution, last scan time.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/vaults/{id}/categorize</code></td>
+      <td>Start categorization. Body: <code>{ batch_size: 10 }</code>. Returns <code>{ job_id }</code>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Processing Jobs</h3>
+<div class="api-table-wrap">
+<table class="api-table">
+  <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="method method-get">GET</span></td>
+      <td><code>/jobs/{id}/status</code></td>
+      <td>Job progress. Returns <code>{ status, total, processed, current_stage, eta_seconds }</code>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Review Queue</h3>
+<div class="api-table-wrap">
+<table class="api-table">
+  <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="method method-get">GET</span></td>
+      <td><code>/review/next</code></td>
+      <td>Get next note with pending suggestions. Query: <code>?vault_id=1</code>. Returns note + all its suggestions.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/review/{suggestion_id}/approve</code></td>
+      <td>Approve suggestion. Triggers markdown update + Dropbox write-back.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/review/{suggestion_id}/reject</code></td>
+      <td>Reject suggestion. Marks as rejected, no file changes.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/review/{suggestion_id}/edit</code></td>
+      <td>Edit + approve. Body: <code>{ value: "edited-tag" }</code>. Applies modified suggestion.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-post">POST</span></td>
+      <td><code>/review/bulk-approve</code></td>
+      <td>Bulk approve. Body: <code>{ vault_id, min_confidence: 0.85 }</code>. Approves all above threshold.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Settings</h3>
+<div class="api-table-wrap">
+<table class="api-table">
+  <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="method method-get">GET</span></td>
+      <td><code>/settings</code></td>
+      <td>Get user settings: API key (masked), batch size, default confidence threshold.</td>
+    </tr>
+    <tr>
+      <td><span class="method method-put">PUT</span></td>
+      <td><code>/settings</code></td>
+      <td>Update settings. Body: <code>{ anthropic_api_key, batch_size, confidence_threshold }</code>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- KEY IMPLEMENTATION DETAILS -->
+<h2>Key Implementation Details</h2>
+
+<h3>Claude API Prompt Template</h3>
+<p>The categorization prompt is language-aware and requests structured JSON output. Each batch sends 10 notes per API call to balance throughput against context window usage.</p>
+
+<div class="code-block">
+  <div class="code-block-label">services/categorizer.py - prompt template</div>
+<pre>CATEGORIZE_PROMPT = <span class="str">"""
+You are an expert note organizer for an Obsidian vault.
+The vault contains personal notes in English and Gujarati.
+
+For each note below, provide:
+1. **language**: detected language ("en" or "gu")
+2. **tags**: 5-8 relevant tags (lowercase, hyphenated)
+3. **wikilinks**: 2-5 related notes from the vault that
+   this note should link to (use [[note-title]] format)
+4. **summary**: 2-sentence summary in the note's language
+5. **confidence**: your confidence in each suggestion (0.0-1.0)
+
+Existing vault note titles for wikilink matching:
+{existing_titles}
+
+---
+
+Notes to categorize:
+{notes_batch}
+
+Respond in this exact JSON format:
+{format_example}
+"""</span>
+
+FORMAT_EXAMPLE = <span class="str">"""{
+  "results": [
+    {
+      "note_id": "...",
+      "language": "en",
+      "tags": [
+        {"value": "daily-journal", "confidence": 0.95},
+        {"value": "reflection",    "confidence": 0.88}
+      ],
+      "wikilinks": [
+        {"value": "[[Morning Routine]]", "confidence": 0.82},
+        {"value": "[[2024 Goals]]",      "confidence": 0.71}
+      ],
+      "summary": {
+        "value": "A journal entry reflecting on...",
+        "confidence": 0.90
+      }
+    }
+  ]
+}"""</span></pre>
+</div>
+
+<h3>Dropbox OAuth2 + Token Refresh</h3>
+
+<div class="detail-box">
+  <h4>OAuth2 Authorization Code Flow with PKCE</h4>
+  <ol class="algo">
+    <li>User clicks "Connect Dropbox." Backend generates a PKCE <code>code_verifier</code> and stores it in the session.</li>
+    <li>Backend redirects to <code>https://www.dropbox.com/oauth2/authorize</code> with <code>client_id</code>, <code>redirect_uri</code>, <code>code_challenge</code>, <code>response_type=code</code>, and <code>token_access_type=offline</code>.</li>
+    <li>Dropbox redirects back to <code>/dropbox/callback?code=...</code>. Backend exchanges the code for an access token + refresh token using the <code>code_verifier</code>.</li>
+    <li>Tokens are encrypted with <code>Fernet</code> (key derived from <code>SECRET_KEY</code>) and stored in the <code>users</code> table.</li>
+    <li>Before each Dropbox API call, check <code>token_expiry</code>. If within 5 minutes of expiry, refresh via <code>POST https://api.dropbox.com/oauth2/token</code> with <code>grant_type=refresh_token</code>.</li>
+  </ol>
+</div>
+
+<h3>Content Hash for Incremental Processing</h3>
+
+<div class="detail-box">
+  <p>Each note's content is hashed with SHA-256 on ingestion. On subsequent scans, the hash is compared to detect changes. Only notes with a changed hash (or new notes) are re-processed, avoiding redundant Claude API calls.</p>
+  <div class="code-block" style="margin-bottom: 0;">
+    <div class="code-block-label">services/scanner.py</div>
+<pre><span class="kw">import</span> hashlib
+
+<span class="kw">def</span> compute_content_hash(content: str) -> str:
+    <span class="str">"""SHA-256 hash of note content, ignoring frontmatter."""</span>
+    body = strip_frontmatter(content)
+    <span class="kw">return</span> hashlib.sha256(body.encode(<span class="str">"utf-8"</span>)).hexdigest()
+
+<span class="kw">async def</span> scan_vault(vault: Vault, db: AsyncSession):
+    files = <span class="kw">await</span> dropbox.list_md_files(vault.dropbox_path)
+    <span class="kw">for</span> file_meta <span class="kw">in</span> files:
+        content = <span class="kw">await</span> dropbox.read_file(file_meta.path)
+        new_hash = compute_content_hash(content)
+        existing = <span class="kw">await</span> db.get(Note, file_meta.path)
+        <span class="kw">if</span> existing <span class="kw">and</span> existing.content_hash == new_hash:
+            <span class="kw">continue</span>  <span class="cmt"># unchanged, skip</span>
+        <span class="kw">await</span> upsert_note(db, vault, file_meta, content, new_hash)</pre>
+  </div>
+</div>
+
+<h3>WebSocket Progress Updates</h3>
+
+<div class="detail-box">
+  <p>The backend exposes a WebSocket endpoint at <code>/ws/jobs/{job_id}</code>. The Celery worker publishes progress events to a Redis pub/sub channel. The WebSocket handler subscribes to the channel and forwards events to the connected client.</p>
+  <div class="code-block" style="margin-bottom: 0;">
+    <div class="code-block-label">routers/ws.py</div>
+<pre><span class="kw">@</span>router.websocket(<span class="str">"/ws/jobs/{job_id}"</span>)
+<span class="kw">async def</span> job_progress(ws: WebSocket, job_id: int):
+    <span class="kw">await</span> ws.accept()
+    pubsub = redis.pubsub()
+    <span class="kw">await</span> pubsub.subscribe(f<span class="str">"job:{job_id}:progress"</span>)
+    <span class="kw">try</span>:
+        <span class="kw">async for</span> message <span class="kw">in</span> pubsub.listen():
+            <span class="kw">if</span> message[<span class="str">"type"</span>] == <span class="str">"message"</span>:
+                <span class="kw">await</span> ws.send_json(json.loads(message[<span class="str">"data"</span>]))
+    <span class="kw">except</span> WebSocketDisconnect:
+        <span class="kw">await</span> pubsub.unsubscribe()
+
+<span class="cmt"># In Celery task:</span>
+redis.publish(f<span class="str">"job:{job_id}:progress"</span>, json.dumps({
+    <span class="str">"processed"</span>: <span class="num">47</span>,
+    <span class="str">"total"</span>: <span class="num">312</span>,
+    <span class="str">"stage"</span>: <span class="str">"categorizing"</span>,
+    <span class="str">"current_note"</span>: <span class="str">"Daily Journal - Oct 2024.md"</span>
+}))</pre>
+  </div>
+</div>
+
+<h3>Non-Destructive Frontmatter Merge</h3>
+
+<div class="detail-box">
+  <p>The markdown writer preserves existing frontmatter and note content. New tags are appended to the existing <code>tags</code> array, never replacing them. Wikilinks are appended as a dedicated section at the end of the note.</p>
+  <ol class="algo">
+    <li>Parse the existing markdown: split on <code>---</code> to extract YAML frontmatter and body content.</li>
+    <li>Deserialize frontmatter with <code>ruamel.yaml</code> (round-trip mode to preserve comments and formatting).</li>
+    <li>Merge new tags: <code>existing_tags | set(new_tags)</code> -- union, never replace. Preserve tag order, append new ones at end.</li>
+    <li>If a <code>## Related Notes</code> section exists in the body, parse existing wikilinks and merge new ones. Otherwise, append the section.</li>
+    <li>Re-serialize the frontmatter, recombine with the body, and write back to Dropbox using the file's <code>rev</code> for conflict detection.</li>
+  </ol>
+  <div class="code-block" style="margin-bottom: 0;">
+    <div class="code-block-label">services/markdown_writer.py - merge output</div>
+<pre><span class="cmt"># Before:</span>
+<span class="str">---
+title: Morning Thoughts
+tags: [journal]
+---
+Today I reflected on...</span>
+
+<span class="cmt"># After (tags merged, section appended):</span>
+<span class="str">---
+title: Morning Thoughts
+tags: [journal, reflection, daily-routine, mindfulness]
+summary: A morning journal entry reflecting on daily habits...
+---
+Today I reflected on...
+
+## Related Notes
+- [[Evening Review]]
+- [[2024 Goals]]
+- [[Meditation Practice]]</span></pre>
+  </div>
+</div>
+
+<!-- ENVIRONMENT VARIABLES -->
+<h2>Environment Variables</h2>
+
+<div class="env-grid">
+  <div class="env-row">
+    <span class="env-key">DATABASE_URL</span>
+    <span class="env-desc">PostgreSQL connection string. Example: <code>postgresql+asyncpg://user:pass@localhost:5432/vaultbridge</code></span>
+    <span class="env-required">REQUIRED</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">REDIS_URL</span>
+    <span class="env-desc">Redis connection for Celery broker and pub/sub. Example: <code>redis://localhost:6379/0</code></span>
+    <span class="env-required">REQUIRED</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">SECRET_KEY</span>
+    <span class="env-desc">Application secret for session signing and Fernet token encryption. Min 32 characters.</span>
+    <span class="env-required">REQUIRED</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">DROPBOX_APP_KEY</span>
+    <span class="env-desc">Dropbox App Key from the Dropbox Developer Console (App Console &gt; Settings).</span>
+    <span class="env-required">REQUIRED</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">DROPBOX_APP_SECRET</span>
+    <span class="env-desc">Dropbox App Secret. Keep this out of version control.</span>
+    <span class="env-required">REQUIRED</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">DROPBOX_REDIRECT_URI</span>
+    <span class="env-desc">OAuth2 callback URL. Example: <code>http://localhost:8000/dropbox/callback</code></span>
+    <span class="env-required">REQUIRED</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">ANTHROPIC_API_KEY</span>
+    <span class="env-desc">Anthropic API key for Claude access. Starts with <code>sk-ant-</code>. Can also be set per-user in settings.</span>
+    <span class="env-required">REQUIRED</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">ALLOWED_ORIGINS</span>
+    <span class="env-desc">CORS allowed origins, comma-separated. Example: <code>http://localhost:5173,https://vaultbridge.app</code></span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">BATCH_SIZE</span>
+    <span class="env-desc">Default number of notes per Claude API call. Default: <code>10</code>. Range: 1-25.</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">CONFIDENCE_THRESHOLD</span>
+    <span class="env-desc">Default minimum confidence for bulk approve. Default: <code>0.85</code>. Range: 0.5-1.0.</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">LOG_LEVEL</span>
+    <span class="env-desc">Logging verbosity. Default: <code>INFO</code>. Options: DEBUG, INFO, WARNING, ERROR.</span>
+  </div>
+  <div class="env-row">
+    <span class="env-key">ENVIRONMENT</span>
+    <span class="env-desc">Runtime environment. Values: <code>development</code>, <code>staging</code>, <code>production</code>. Affects debug mode and CORS.</span>
+  </div>
+</div>
+
+<!-- COMPLETE FILE TREE -->
+<h2>Complete Project File Tree</h2>
+<p>Final MVP structure after all four sprints are complete.</p>
+
+<div class="file-tree"><pre><span class="dir">vault-bridge/</span>
+<span class="file">  docker-compose.yml</span>            <span class="comment"># Postgres, Redis, backend, frontend, Celery worker</span>
+<span class="file">  docker-compose.prod.yml</span>       <span class="comment"># Production overrides (Nginx, Gunicorn)</span>
+<span class="file">  .env.example</span>
+<span class="file">  README.md</span>
+<span class="file">  Makefile</span>                       <span class="comment"># dev, build, migrate, test shortcuts</span>
+<span class="dir">  backend/</span>
+<span class="file">    pyproject.toml</span>
+<span class="file">    uv.lock</span>
+<span class="file">    Dockerfile</span>
+<span class="dir">    app/</span>
+<span class="file">      __init__.py</span>
+<span class="file">      main.py</span>                   <span class="comment"># FastAPI app, middleware, lifespan</span>
+<span class="file">      config.py</span>                  <span class="comment"># Pydantic BaseSettings</span>
+<span class="file">      database.py</span>                <span class="comment"># Async engine, sessionmaker</span>
+<span class="file">      dependencies.py</span>            <span class="comment"># get_db, get_current_user</span>
+<span class="dir">      models/</span>
+<span class="file">        __init__.py</span>
+<span class="file">        base.py</span>                 <span class="comment"># DeclarativeBase + mixins</span>
+<span class="file">        user.py</span>
+<span class="file">        vault.py</span>
+<span class="file">        note.py</span>
+<span class="file">        suggestion.py</span>
+<span class="file">        processing_job.py</span>
+<span class="dir">      schemas/</span>                   <span class="comment"># Pydantic request/response models</span>
+<span class="file">        __init__.py</span>
+<span class="file">        auth.py</span>
+<span class="file">        vault.py</span>
+<span class="file">        note.py</span>
+<span class="file">        suggestion.py</span>
+<span class="file">        job.py</span>
+<span class="file">        settings.py</span>
+<span class="dir">      routers/</span>
+<span class="file">        __init__.py</span>
+<span class="file">        auth.py</span>                 <span class="comment"># login, logout</span>
+<span class="file">        dropbox.py</span>              <span class="comment"># connect, callback, folders</span>
+<span class="file">        vaults.py</span>               <span class="comment"># CRUD, scan, categorize</span>
+<span class="file">        review.py</span>               <span class="comment"># next, approve, reject, edit, bulk</span>
+<span class="file">        jobs.py</span>                 <span class="comment"># status polling</span>
+<span class="file">        settings.py</span>             <span class="comment"># get, update</span>
+<span class="file">        ws.py</span>                   <span class="comment"># WebSocket progress</span>
+<span class="dir">      services/</span>
+<span class="file">        __init__.py</span>
+<span class="file">        dropbox_client.py</span>       <span class="comment"># OAuth, file ops, token refresh</span>
+<span class="file">        scanner.py</span>              <span class="comment"># Vault scanning, content hashing</span>
+<span class="file">        categorizer.py</span>          <span class="comment"># Claude API integration, prompts</span>
+<span class="file">        markdown_writer.py</span>      <span class="comment"># Frontmatter merge, wikilink append</span>
+<span class="file">        language_detector.py</span>    <span class="comment"># Unicode script analysis (EN/GU)</span>
+<span class="dir">      tasks/</span>                     <span class="comment"># Celery tasks</span>
+<span class="file">        __init__.py</span>
+<span class="file">        celery_app.py</span>           <span class="comment"># Celery config + Redis broker</span>
+<span class="file">        scan_task.py</span>
+<span class="file">        categorize_task.py</span>
+<span class="file">        writeback_task.py</span>
+<span class="dir">    alembic/</span>
+<span class="file">      alembic.ini</span>
+<span class="file">      env.py</span>
+<span class="dir">      versions/</span>
+<span class="file">        001_initial_schema.py</span>
+<span class="dir">    tests/</span>
+<span class="file">      conftest.py</span>              <span class="comment"># Async fixtures, test DB</span>
+<span class="file">      test_auth.py</span>
+<span class="file">      test_dropbox.py</span>
+<span class="file">      test_scanner.py</span>
+<span class="file">      test_categorizer.py</span>
+<span class="file">      test_markdown_writer.py</span>
+<span class="file">      test_review.py</span>
+<span class="dir">  frontend/</span>
+<span class="file">    package.json</span>
+<span class="file">    vite.config.ts</span>
+<span class="file">    tailwind.config.ts</span>
+<span class="file">    tsconfig.json</span>
+<span class="file">    index.html</span>
+<span class="dir">    public/</span>
+<span class="file">      favicon.svg</span>
+<span class="dir">    src/</span>
+<span class="file">      App.tsx</span>
+<span class="file">      main.tsx</span>
+<span class="file">      globals.css</span>
+<span class="dir">      pages/</span>
+<span class="file">        Welcome.tsx</span>
+<span class="file">        Connect.tsx</span>
+<span class="file">        DropboxCallback.tsx</span>
+<span class="file">        Dashboard.tsx</span>
+<span class="file">        ReviewQueue.tsx</span>        <span class="comment"># Core review interface</span>
+<span class="file">        Processing.tsx</span>
+<span class="file">        Settings.tsx</span>
+<span class="dir">      components/</span>
+<span class="file">        Layout.tsx</span>             <span class="comment"># Shell with nav</span>
+<span class="file">        FolderPicker.tsx</span>
+<span class="file">        NoteCard.tsx</span>           <span class="comment"># Review card with preview</span>
+<span class="file">        TagChip.tsx</span>
+<span class="file">        WikilinkBadge.tsx</span>
+<span class="file">        ConfidenceBar.tsx</span>
+<span class="file">        ProgressRing.tsx</span>
+<span class="file">        SkeletonCard.tsx</span>
+<span class="file">        SwipeableCard.tsx</span>      <span class="comment"># Mobile swipe gestures</span>
+<span class="dir">      hooks/</span>
+<span class="file">        useWebSocket.ts</span>
+<span class="file">        useReviewQueue.ts</span>
+<span class="file">        useAuth.ts</span>
+<span class="dir">      lib/</span>
+<span class="file">        api.ts</span>                <span class="comment"># Fetch wrapper + error handling</span>
+<span class="file">        types.ts</span>              <span class="comment"># Shared TypeScript interfaces</span>
+<span class="dir">      __tests__/</span>
+<span class="file">        ReviewQueue.test.tsx</span>
+<span class="file">        NoteCard.test.tsx</span>
+<span class="file">        useWebSocket.test.ts</span></pre></div>
+
+<!-- DATA FLOW -->
+<h2>Data Flow Overview</h2>
+<div class="detail-box">
+  <ol class="algo">
+    <li><strong>Connect:</strong> User authenticates with Dropbox via OAuth2. Access and refresh tokens are stored encrypted in the database.</li>
+    <li><strong>Select Vault:</strong> User browses their Dropbox folder tree and selects an Obsidian vault root folder.</li>
+    <li><strong>Scan:</strong> A Celery task reads all <code>.md</code> files from the vault, parses frontmatter, computes content hashes, and stores note metadata in PostgreSQL. Language is detected per-note via Unicode script ranges (Gujarati: U+0A80-U+0AFF).</li>
+    <li><strong>Categorize:</strong> Notes are batched (default 10 per API call) and sent to <code>claude-sonnet-4-20250514</code> with the categorization prompt. The prompt includes all existing vault note titles for wikilink matching. Results are stored as <code>Suggestion</code> rows with confidence scores.</li>
+    <li><strong>Review:</strong> The user works through the review queue, approving, rejecting, or editing each suggestion. Approved suggestions trigger a non-destructive markdown merge.</li>
+    <li><strong>Write-back:</strong> Approved changes are written back to Dropbox using the Dropbox API's <code>upload</code> endpoint with <code>mode=update</code> and the file's <code>rev</code> for conflict detection. If the file was modified externally, the user is prompted to re-scan.</li>
+  </ol>
+</div>
+
+<!-- COST ESTIMATE -->
+<h2>Claude API Cost Estimate</h2>
+<div class="detail-box">
+  <p>For a vault of 750 notes (average 800 tokens per note), processed in batches of 10:</p>
+  <div class="stack-grid" style="margin-top: 12px; margin-bottom: 0;">
+    <div class="stack-card">
+      <div class="stack-card-label">API Calls</div>
+      <div class="stack-card-value" style="font-variant-numeric: tabular-nums;">75 calls (750 notes / 10 per batch)</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-card-label">Input Tokens</div>
+      <div class="stack-card-value" style="font-variant-numeric: tabular-nums;">~750K tokens (prompt + notes + titles list)</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-card-label">Output Tokens</div>
+      <div class="stack-card-value" style="font-variant-numeric: tabular-nums;">~225K tokens (structured JSON responses)</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-card-label">Estimated Cost</div>
+      <div class="stack-card-value" style="font-variant-numeric: tabular-nums;">~$4.50 per full vault run (Sonnet pricing)</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Vault Bridge Development Plan &middot; 14-Day MVP &middot; Updated October 2026
+</div>

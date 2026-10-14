@@ -1,0 +1,1654 @@
+<title>Vault Bridge Mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap">
+
+<style>
+/* Layout: vertically stacked phone-frame mockups, centered on page */
+:root {
+  --bg: #f5f3f0;
+  --fg: #1a1625;
+  --fg-secondary: #6b6478;
+  --surface: #ffffff;
+  --surface-raised: #faf9f7;
+  --border: #e8e4df;
+  --accent: #7c3aed;
+  --accent-light: #ede9fe;
+  --accent-dark: #5b21b6;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --warning: #d97706;
+  --warning-light: #fef3c7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --phone-bg: #1a1625;
+  --label-fg: #6b6478;
+  --shadow: 0 8px 32px rgba(26, 22, 37, 0.12);
+  --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f0d13;
+    --fg: #e8e4ef;
+    --fg-secondary: #9990a8;
+    --surface: #1e1a28;
+    --surface-raised: #262130;
+    --border: #332d40;
+    --accent: #a78bfa;
+    --accent-light: #2d2248;
+    --accent-dark: #c4b5fd;
+    --success: #4ade80;
+    --success-light: #14291e;
+    --warning: #fbbf24;
+    --warning-light: #2a2210;
+    --danger: #f87171;
+    --danger-light: #2a1515;
+    --phone-bg: #0a0810;
+    --label-fg: #9990a8;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f0d13;
+  --fg: #e8e4ef;
+  --fg-secondary: #9990a8;
+  --surface: #1e1a28;
+  --surface-raised: #262130;
+  --border: #332d40;
+  --accent: #a78bfa;
+  --accent-light: #2d2248;
+  --accent-dark: #c4b5fd;
+  --success: #4ade80;
+  --success-light: #14291e;
+  --warning: #fbbf24;
+  --warning-light: #2a2210;
+  --danger: #f87171;
+  --danger-light: #2a1515;
+  --phone-bg: #0a0810;
+  --label-fg: #9990a8;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+.page-header {
+  text-align: center;
+  padding: 48px 0 16px;
+}
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--fg);
+  letter-spacing: -0.5px;
+}
+.page-header p {
+  font-size: 15px;
+  color: var(--fg-secondary);
+  margin: 0;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.screens-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  padding-bottom: 64px;
+  padding-top: 24px;
+}
+
+.screen-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.screen-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 5px 14px;
+  border-radius: 100px;
+}
+.screen-sublabel {
+  font-size: 13px;
+  color: var(--fg-secondary);
+  text-align: center;
+  margin: 0;
+  max-width: 340px;
+}
+
+/* Phone frame */
+.phone-frame {
+  width: 375px;
+  max-width: 100%;
+  border-radius: 40px;
+  background: var(--phone-bg);
+  padding: 12px;
+  box-shadow: var(--shadow), 0 0 0 1px var(--border);
+  position: relative;
+}
+
+.phone-screen {
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--surface);
+  position: relative;
+  min-height: 680px;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 34px;
+  background: var(--phone-bg);
+  border-radius: 0 0 20px 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phone-notch::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  border: 2px solid #2a2a3e;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg);
+  position: relative;
+  z-index: 5;
+}
+.status-bar .time { margin-right: auto; }
+.status-bar .icons {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.status-bar .icons svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Home indicator */
+.home-indicator {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 6px;
+}
+.home-indicator::after {
+  content: '';
+  width: 134px;
+  height: 5px;
+  background: var(--fg);
+  opacity: 0.2;
+  border-radius: 100px;
+}
+
+/* Common inner styles */
+.screen-content {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* --- Screen 1: Onboarding --- */
+.onboarding-screen .screen-content {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 60px;
+  padding-bottom: 20px;
+  flex: 1;
+}
+.app-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+}
+.app-icon svg { width: 42px; height: 42px; fill: white; }
+
+.onboarding-screen h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.3px;
+  color: var(--fg);
+}
+.onboarding-screen .tagline {
+  font-size: 15px;
+  color: var(--fg-secondary);
+  margin: 0 0 40px;
+  line-height: 1.5;
+}
+.onboarding-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 40px;
+  text-align: left;
+}
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--fg);
+}
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.feature-icon svg { width: 18px; height: 18px; color: var(--accent); }
+
+.btn-dropbox {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: #0061fe;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  min-height: 52px;
+}
+.btn-dropbox:active { transform: scale(0.97); }
+.btn-dropbox svg { width: 22px; height: 22px; fill: white; }
+
+.onboarding-footer {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  margin-top: 16px;
+}
+
+/* --- Screen 2: Vault Selection --- */
+.vault-screen .nav-bar {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  gap: 12px;
+}
+.nav-bar .back-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.nav-bar .back-btn svg { width: 18px; height: 18px; color: var(--fg); }
+.nav-bar h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+.vault-path {
+  margin: 4px 20px 12px;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.vault-path span { opacity: 0.6; }
+
+.folder-list {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.folder-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.folder-item:hover, .folder-item:active { background: var(--surface-raised); }
+.folder-item.selected {
+  background: var(--accent-light);
+  outline: 2px solid var(--accent);
+}
+.folder-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.folder-icon.folder { background: #fef3c7; }
+.folder-icon.folder svg { color: #d97706; }
+.folder-icon.vault { background: var(--accent-light); }
+.folder-icon.vault svg { color: var(--accent); }
+.folder-icon svg { width: 20px; height: 20px; }
+.folder-info { flex: 1; min-width: 0; }
+.folder-info .name { font-size: 15px; font-weight: 500; }
+.folder-info .meta { font-size: 12px; color: var(--fg-secondary); }
+.folder-item .chevron { color: var(--fg-secondary); opacity: 0.4; }
+.folder-item .chevron svg { width: 16px; height: 16px; }
+
+.vault-confirm {
+  padding: 20px;
+  margin-top: auto;
+}
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  min-height: 52px;
+  transition: transform 0.15s;
+}
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* --- Screen 3: Dashboard --- */
+.dashboard-screen .screen-content { padding: 0; }
+
+.dash-header {
+  padding: 8px 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dash-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+.dash-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dash-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 20px;
+  margin-bottom: 20px;
+  background: var(--surface-raised);
+  border-radius: 12px;
+  margin-inline: 20px;
+  padding: 4px;
+}
+.dash-tab {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  border: none;
+  background: none;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  border-radius: 9px;
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+.dash-tab.active {
+  background: var(--surface);
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--surface-raised);
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+.stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+  margin-bottom: 2px;
+}
+.stat-card .stat-label {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  font-weight: 500;
+}
+.stat-card.accent .stat-value { color: var(--accent); }
+.stat-card.success .stat-value { color: var(--success); }
+.stat-card.warning .stat-value { color: var(--warning); }
+
+.dash-language-section {
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+.dash-language-section h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 0 0 10px;
+}
+.lang-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lang-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lang-bar-label {
+  font-size: 13px;
+  font-weight: 500;
+  width: 100px;
+  flex-shrink: 0;
+}
+.lang-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.lang-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.6s ease;
+}
+.lang-bar-fill.en { background: var(--accent); width: 62%; }
+.lang-bar-fill.gu { background: #f59e0b; width: 28%; }
+.lang-bar-fill.mixed { background: var(--success); width: 10%; }
+.lang-bar-pct {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+  width: 32px;
+  text-align: right;
+}
+
+.dash-cta {
+  padding: 0 20px 20px;
+  margin-top: auto;
+}
+.btn-cta {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  min-height: 56px;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+  transition: transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-cta:active { transform: scale(0.97); }
+.btn-cta svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* --- Screen 4: Processing --- */
+.processing-screen .screen-content {
+  padding-top: 40px;
+  align-items: center;
+}
+
+.processing-anim {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  margin-bottom: 32px;
+}
+.processing-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 1.2s linear infinite;
+  position: absolute;
+  top: 0; left: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.processing-pct {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.processing-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  text-align: center;
+}
+.processing-subtitle {
+  font-size: 14px;
+  color: var(--fg-secondary);
+  margin: 0 0 32px;
+  text-align: center;
+}
+
+.progress-detail {
+  width: 100%;
+  padding: 0 20px;
+}
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.progress-bar-fill {
+  width: 24.7%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #a78bfa);
+  border-radius: 100px;
+  transition: width 0.5s ease;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.processing-stages {
+  width: 100%;
+  padding: 24px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+.stage-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.stage-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.stage-icon.done { background: var(--success-light); color: var(--success); }
+.stage-icon.active { background: var(--accent-light); color: var(--accent); }
+.stage-icon.pending { background: var(--border); color: var(--fg-secondary); }
+.stage-icon svg { width: 14px; height: 14px; }
+.stage-text { flex: 1; }
+.stage-text.done { color: var(--fg-secondary); }
+.stage-text.active { color: var(--fg); font-weight: 500; }
+.stage-text.pending { color: var(--fg-secondary); opacity: 0.6; }
+
+.btn-secondary {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: none;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--font);
+  cursor: pointer;
+  margin-top: auto;
+  margin-bottom: 8px;
+  min-height: 48px;
+}
+
+/* --- Screen 5: Review Queue --- */
+.review-screen .screen-content { padding: 0; }
+
+.review-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px 4px;
+}
+.review-progress-text {
+  font-size: 13px;
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.review-progress-text strong { color: var(--fg); }
+.review-mini-progress {
+  width: 80px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.review-mini-progress-fill {
+  width: 5%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 100px;
+}
+
+.note-card {
+  margin: 10px 14px 0;
+  background: var(--surface-raised);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.note-card-header {
+  padding: 16px 16px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.note-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.lang-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+.lang-badge.en { background: var(--accent-light); color: var(--accent); }
+.lang-badge.gu { background: var(--warning-light); color: var(--warning); }
+
+.note-preview {
+  padding: 10px 16px 14px;
+  font-size: 13px;
+  color: var(--fg-secondary);
+  line-height: 1.6;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-section {
+  padding: 12px 16px;
+}
+.note-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--label-fg);
+  margin-bottom: 8px;
+}
+
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+  font-family: var(--font);
+}
+.tag-chip .remove {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  font-size: 16px;
+  line-height: 1;
+}
+.tag-chip:hover .remove, .tag-chip:active .remove { opacity: 1; }
+.tag-chip.add-tag {
+  background: var(--border);
+  color: var(--fg-secondary);
+  border: 1px dashed var(--fg-secondary);
+  opacity: 0.7;
+}
+.tag-chip.removed {
+  opacity: 0.3;
+  text-decoration: line-through;
+  transform: scale(0.9);
+}
+
+.wikilinks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wikilink-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+.wikilink-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wikilink-icon svg { width: 14px; height: 14px; color: var(--accent); }
+.wikilink-name { flex: 1; min-width: 0; font-weight: 500; }
+.wikilink-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-summary {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+}
+.note-summary .note-section-label { margin-bottom: 4px; }
+.note-summary p {
+  font-size: 13px;
+  color: var(--fg-secondary);
+  margin: 0;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.review-actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.action-btn {
+  flex: 1;
+  padding: 13px 6px;
+  border: none;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 52px;
+  justify-content: center;
+  transition: transform 0.12s;
+}
+.action-btn:active { transform: scale(0.93); }
+.action-btn svg { width: 18px; height: 18px; }
+.action-btn.reject { background: var(--danger-light); color: var(--danger); }
+.action-btn.skip { background: var(--surface-raised); color: var(--fg-secondary); border: 1px solid var(--border); }
+.action-btn.edit { background: var(--warning-light); color: var(--warning); }
+.action-btn.approve { background: var(--success-light); color: var(--success); }
+
+/* --- Screen 6: Settings --- */
+.settings-screen .nav-bar h3 { flex: 1; }
+
+.settings-group {
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+.settings-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--fg-secondary);
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+.setting-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.setting-icon-wrap svg { width: 18px; height: 18px; }
+.setting-icon-wrap.purple { background: var(--accent-light); color: var(--accent); }
+.setting-icon-wrap.amber { background: var(--warning-light); color: var(--warning); }
+.setting-icon-wrap.green { background: var(--success-light); color: var(--success); }
+.setting-icon-wrap.red { background: var(--danger-light); color: var(--danger); }
+
+.setting-info { flex: 1; min-width: 0; }
+.setting-info .setting-name { font-size: 15px; font-weight: 500; }
+.setting-info .setting-desc { font-size: 12px; color: var(--fg-secondary); }
+.setting-value {
+  font-size: 13px;
+  color: var(--fg-secondary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.setting-chevron { color: var(--fg-secondary); opacity: 0.3; }
+.setting-chevron svg { width: 16px; height: 16px; }
+
+.setting-toggle {
+  width: 48px;
+  height: 28px;
+  border-radius: 100px;
+  background: var(--border);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.setting-toggle::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.setting-toggle.on { background: var(--accent); }
+.setting-toggle.on::after { transform: translateX(20px); }
+
+/* Responsive */
+@media (max-width: 420px) {
+  .phone-frame {
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    background: none;
+    border: 2px solid var(--border);
+    border-radius: 24px;
+  }
+  .phone-screen {
+    border-radius: 22px;
+    min-height: 620px;
+  }
+  .phone-notch { display: none; }
+}
+
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .tag-chip { transition: all 0.2s ease; }
+  .processing-ring { animation: spin 1.2s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .processing-ring { animation: none; border-top-color: var(--accent); }
+}
+</style>
+
+<div class="page-header">
+  <h1>Vault Bridge</h1>
+  <p>Mobile UI mockups for the Obsidian vault organizer. Six screens showing the core user flow from connection to categorization.</p>
+</div>
+
+<div class="screens-container">
+
+  <!-- Screen 1: Onboarding -->
+  <div class="screen-section">
+    <span class="screen-label">1 &middot; Onboarding</span>
+    <p class="screen-sublabel">First launch. Connect Dropbox to access the vault.</p>
+    <div class="phone-frame">
+      <div class="phone-screen onboarding-screen">
+        <div class="phone-notch"></div>
+        <div class="status-bar">
+          <span class="time">9:41</span>
+          <div class="icons">
+            <svg viewBox="0 0 16 16"><path d="M1 12h2V7H1v5zm4 0h2V4H5v8zm4 0h2V1H9v11zm4 0h2V3h-2v9z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1a7.5 7.5 0 00-6.36 3.5l1.3.75A5.98 5.98 0 018 2.5c1.73 0 3.28.73 4.37 1.9l-1.52.87A4.48 4.48 0 008 4a4.48 4.48 0 00-2.85 1.02l1.52.88C7.1 5.63 7.53 5.5 8 5.5c.47 0 .9.13 1.33.4l1.52-.88A4.48 4.48 0 008 4z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M14 4H2a1 1 0 00-1 1v6a1 1 0 001 1h12a1 1 0 001-1V5a1 1 0 00-1-1zm-1 6H3V6h10v4z"/></svg>
+          </div>
+        </div>
+        <div class="screen-content">
+          <div class="app-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/><path d="M3 7v10M21 7v10" stroke="white" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <h2>Vault Bridge</h2>
+          <p class="tagline">Organize your Obsidian vault with AI-powered tagging and linking</p>
+          <div class="onboarding-features">
+            <div class="feature-row">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10H7z"/><path d="M3 12h4m10 0h4M12 3v4m0 10v4"/></svg>
+              </div>
+              <span>Auto-tag notes in English and Gujarati</span>
+            </div>
+            <div class="feature-row">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <span>Discover hidden connections between notes</span>
+            </div>
+            <div class="feature-row">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span>Your vault never leaves Dropbox</span>
+            </div>
+          </div>
+          <button class="btn-dropbox">
+            <svg viewBox="0 0 24 24"><path d="M6 2l6 3.6L6 9.2 0 5.6 6 2zm12 0l6 3.6-6 3.6-6-3.6L18 2zM0 12.8l6-3.6 6 3.6-6 3.6-6-3.6zm18-3.6l6 3.6-6 3.6-6-3.6 6-3.6zM6 17.6l6-3.6 6 3.6-6 3.6-6-3.6z"/></svg>
+            Connect Dropbox
+          </button>
+          <div class="onboarding-footer">Read-only access to your vault folder</div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 2: Vault Selection -->
+  <div class="screen-section">
+    <span class="screen-label">2 &middot; Vault Selection</span>
+    <p class="screen-sublabel">Browse Dropbox folders and select the Obsidian vault.</p>
+    <div class="phone-frame">
+      <div class="phone-screen vault-screen">
+        <div class="phone-notch"></div>
+        <div class="status-bar">
+          <span class="time">9:42</span>
+          <div class="icons">
+            <svg viewBox="0 0 16 16"><path d="M1 12h2V7H1v5zm4 0h2V4H5v8zm4 0h2V1H9v11zm4 0h2V3h-2v9z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M14 4H2a1 1 0 00-1 1v6a1 1 0 001 1h12a1 1 0 001-1V5a1 1 0 00-1-1zm-1 6H3V6h10v4z"/></svg>
+          </div>
+        </div>
+        <div class="nav-bar">
+          <div class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </div>
+          <h3>Select Vault</h3>
+        </div>
+        <div class="vault-path">
+          Dropbox <span>/</span> Apps <span>/</span> Obsidian
+        </div>
+        <div class="folder-list">
+          <div class="folder-item">
+            <div class="folder-icon folder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z"/></svg>
+            </div>
+            <div class="folder-info">
+              <div class="name">Archive</div>
+              <div class="meta">23 items &middot; Modified 2 months ago</div>
+            </div>
+            <div class="chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+          <div class="folder-item selected" id="vault-folder">
+            <div class="folder-icon vault">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/></svg>
+            </div>
+            <div class="folder-info">
+              <div class="name">My Knowledge Vault</div>
+              <div class="meta">947 notes &middot; .obsidian folder detected</div>
+            </div>
+            <div class="chevron" style="color: var(--accent); opacity: 1;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+          </div>
+          <div class="folder-item">
+            <div class="folder-icon folder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z"/></svg>
+            </div>
+            <div class="folder-info">
+              <div class="name">Work Notes</div>
+              <div class="meta">156 items &middot; Modified 3 weeks ago</div>
+            </div>
+            <div class="chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+          <div class="folder-item">
+            <div class="folder-icon folder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z"/></svg>
+            </div>
+            <div class="folder-info">
+              <div class="name">Templates</div>
+              <div class="meta">12 items &middot; Modified 6 months ago</div>
+            </div>
+            <div class="chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="vault-confirm">
+          <button class="btn-primary" id="btn-select-vault">Use "My Knowledge Vault"</button>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 3: Dashboard -->
+  <div class="screen-section">
+    <span class="screen-label">3 &middot; Dashboard</span>
+    <p class="screen-sublabel">Vault health overview with stats and a clear call to action.</p>
+    <div class="phone-frame">
+      <div class="phone-screen dashboard-screen">
+        <div class="phone-notch"></div>
+        <div class="status-bar">
+          <span class="time">9:43</span>
+          <div class="icons">
+            <svg viewBox="0 0 16 16"><path d="M1 12h2V7H1v5zm4 0h2V4H5v8zm4 0h2V1H9v11zm4 0h2V3h-2v9z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M14 4H2a1 1 0 00-1 1v6a1 1 0 001 1h12a1 1 0 001-1V5a1 1 0 00-1-1zm-1 6H3V6h10v4z"/></svg>
+          </div>
+        </div>
+        <div class="dash-header">
+          <h3>My Knowledge Vault</h3>
+          <div class="dash-avatar">CS</div>
+        </div>
+        <div class="screen-content">
+          <div class="dash-tabs" id="dash-tabs">
+            <button class="dash-tab active" data-tab="overview">Overview</button>
+            <button class="dash-tab" data-tab="tags">Tags</button>
+            <button class="dash-tab" data-tab="links">Links</button>
+          </div>
+          <div id="tab-overview">
+            <div class="dash-stats">
+              <div class="stat-card accent">
+                <div class="stat-value">947</div>
+                <div class="stat-label">Total Notes</div>
+              </div>
+              <div class="stat-card success">
+                <div class="stat-value">12%</div>
+                <div class="stat-label">Tagged</div>
+              </div>
+              <div class="stat-card warning">
+                <div class="stat-value">0%</div>
+                <div class="stat-label">Linked</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Languages</div>
+              </div>
+            </div>
+            <div class="dash-language-section">
+              <h4>Language Breakdown</h4>
+              <div class="lang-bars">
+                <div class="lang-bar-row">
+                  <span class="lang-bar-label">English</span>
+                  <div class="lang-bar-track"><div class="lang-bar-fill en"></div></div>
+                  <span class="lang-bar-pct">62%</span>
+                </div>
+                <div class="lang-bar-row">
+                  <span class="lang-bar-label">ગુજરાતી</span>
+                  <div class="lang-bar-track"><div class="lang-bar-fill gu"></div></div>
+                  <span class="lang-bar-pct">28%</span>
+                </div>
+                <div class="lang-bar-row">
+                  <span class="lang-bar-label">Mixed / Translit.</span>
+                  <div class="lang-bar-track"><div class="lang-bar-fill mixed"></div></div>
+                  <span class="lang-bar-pct">10%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="tab-tags" hidden>
+            <div style="padding: 20px; text-align: center;">
+              <div style="font-size: 40px; margin-bottom: 12px; opacity: 0.3;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--fg-secondary)"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </div>
+              <div style="font-size: 15px; font-weight: 600; margin-bottom: 4px;">No tags yet</div>
+              <div style="font-size: 13px; color: var(--fg-secondary);">Run categorization to discover tags across your 947 notes</div>
+            </div>
+          </div>
+          <div id="tab-links" hidden>
+            <div style="padding: 20px; text-align: center;">
+              <div style="font-size: 40px; margin-bottom: 12px; opacity: 0.3;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--fg-secondary)"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div style="font-size: 15px; font-weight: 600; margin-bottom: 4px;">No wikilinks found</div>
+              <div style="font-size: 13px; color: var(--fg-secondary);">Vault Bridge will suggest connections between related notes</div>
+            </div>
+          </div>
+          <div class="dash-cta">
+            <button class="btn-cta">
+              <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Start Categorization
+            </button>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 4: Processing -->
+  <div class="screen-section">
+    <span class="screen-label">4 &middot; Processing</span>
+    <p class="screen-sublabel">Batch categorization in progress. User can close and return.</p>
+    <div class="phone-frame">
+      <div class="phone-screen processing-screen">
+        <div class="phone-notch"></div>
+        <div class="status-bar">
+          <span class="time">9:44</span>
+          <div class="icons">
+            <svg viewBox="0 0 16 16"><path d="M1 12h2V7H1v5zm4 0h2V4H5v8zm4 0h2V1H9v11zm4 0h2V3h-2v9z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M14 4H2a1 1 0 00-1 1v6a1 1 0 001 1h12a1 1 0 001-1V5a1 1 0 00-1-1zm-1 6H3V6h10v4z"/></svg>
+          </div>
+        </div>
+        <div class="screen-content">
+          <div class="processing-anim">
+            <div class="processing-ring"></div>
+            <div class="processing-pct">25%</div>
+          </div>
+          <h3 class="processing-title">Processing your vault</h3>
+          <p class="processing-subtitle">Analyzing notes with Claude API</p>
+          <div class="progress-detail">
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span>234 of 947 notes</span>
+              <span>~18 min remaining</span>
+            </div>
+          </div>
+          <div class="processing-stages">
+            <div class="stage-row">
+              <div class="stage-icon done">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <span class="stage-text done">Fetching notes from Dropbox</span>
+            </div>
+            <div class="stage-row">
+              <div class="stage-icon done">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <span class="stage-text done">Detecting languages</span>
+            </div>
+            <div class="stage-row">
+              <div class="stage-icon active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <span class="stage-text active">Generating tags and summaries</span>
+            </div>
+            <div class="stage-row">
+              <div class="stage-icon pending">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <span class="stage-text pending">Finding wikilink connections</span>
+            </div>
+            <div class="stage-row">
+              <div class="stage-icon pending">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <span class="stage-text pending">Building review queue</span>
+            </div>
+          </div>
+          <div style="padding: 0 20px; margin-top: auto; margin-bottom: 8px; width: 100%;">
+            <button class="btn-secondary">Close &mdash; I'll come back later</button>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 5: Review Queue -->
+  <div class="screen-section">
+    <span class="screen-label">5 &middot; Review Queue</span>
+    <p class="screen-sublabel">The core screen. Review AI suggestions per note, edit tags, approve or skip.</p>
+    <div class="phone-frame">
+      <div class="phone-screen review-screen">
+        <div class="phone-notch"></div>
+        <div class="status-bar">
+          <span class="time">10:12</span>
+          <div class="icons">
+            <svg viewBox="0 0 16 16"><path d="M1 12h2V7H1v5zm4 0h2V4H5v8zm4 0h2V1H9v11zm4 0h2V3h-2v9z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M14 4H2a1 1 0 00-1 1v6a1 1 0 001 1h12a1 1 0 001-1V5a1 1 0 00-1-1zm-1 6H3V6h10v4z"/></svg>
+          </div>
+        </div>
+        <div class="review-nav">
+          <span class="review-progress-text">Note <strong>47</strong> of 947</span>
+          <div class="review-mini-progress">
+            <div class="review-mini-progress-fill"></div>
+          </div>
+        </div>
+        <div class="screen-content" style="overflow-y: auto; max-height: 610px;">
+          <div class="note-card" id="note-card-1">
+            <div class="note-card-header">
+              <h4 class="note-title">ગુજરાતી રેસીપી - ઢોકળા</h4>
+              <span class="lang-badge gu">GU</span>
+            </div>
+            <div class="note-preview">
+ઢોકળા બનાવવાની રીત: ચણાનો લોટ ૨ કપ, દહીં ૧ કપ, ખાંડ ૧ ચમચી, મીઠું, હળદર. લોટ અને દહીં મિક્સ કરો. ઈનો મીઠું ૧ ચમચી ઉમેરો...
+            </div>
+            <div class="note-section">
+              <div class="note-section-label">Suggested Tags</div>
+              <div class="tag-chips" id="tag-chips">
+                <button class="tag-chip" onclick="this.classList.toggle('removed')">#recipe <span class="remove">&times;</span></button>
+                <button class="tag-chip" onclick="this.classList.toggle('removed')">#gujarati-food <span class="remove">&times;</span></button>
+                <button class="tag-chip" onclick="this.classList.toggle('removed')">#dhokla <span class="remove">&times;</span></button>
+                <button class="tag-chip" onclick="this.classList.toggle('removed')">#cooking <span class="remove">&times;</span></button>
+                <button class="tag-chip add-tag" onclick="handleAddTag()">+ Add</button>
+              </div>
+            </div>
+            <div class="note-section" style="border-top: 1px solid var(--border);">
+              <div class="note-section-label">Suggested Wikilinks</div>
+              <div class="wikilinks-list">
+                <div class="wikilink-item">
+                  <div class="wikilink-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+                  </div>
+                  <span class="wikilink-name">ગુજરાતી નાસ્તા લિસ્ટ</span>
+                  <span class="wikilink-pct">94%</span>
+                </div>
+                <div class="wikilink-item">
+                  <div class="wikilink-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+                  </div>
+                  <span class="wikilink-name">Indian cooking basics</span>
+                  <span class="wikilink-pct">78%</span>
+                </div>
+                <div class="wikilink-item">
+                  <div class="wikilink-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+                  </div>
+                  <span class="wikilink-name">Fermented foods research</span>
+                  <span class="wikilink-pct">61%</span>
+                </div>
+              </div>
+            </div>
+            <div class="note-summary">
+              <div class="note-section-label">AI Summary</div>
+              <p>Traditional Gujarati dhokla recipe with step-by-step instructions. Covers batter preparation, steaming technique, and tempering (વઘાર).</p>
+            </div>
+          </div>
+          <div class="review-actions">
+            <button class="action-btn reject">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              Reject
+            </button>
+            <button class="action-btn skip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Skip
+            </button>
+            <button class="action-btn edit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit
+            </button>
+            <button class="action-btn approve" onclick="showNextNote()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              Approve
+            </button>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 6: Settings -->
+  <div class="screen-section">
+    <span class="screen-label">6 &middot; Settings</span>
+    <p class="screen-sublabel">Configure API keys, batch size, and tag preferences.</p>
+    <div class="phone-frame">
+      <div class="phone-screen settings-screen">
+        <div class="phone-notch"></div>
+        <div class="status-bar">
+          <span class="time">10:15</span>
+          <div class="icons">
+            <svg viewBox="0 0 16 16"><path d="M1 12h2V7H1v5zm4 0h2V4H5v8zm4 0h2V1H9v11zm4 0h2V3h-2v9z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M14 4H2a1 1 0 00-1 1v6a1 1 0 001 1h12a1 1 0 001-1V5a1 1 0 00-1-1zm-1 6H3V6h10v4z"/></svg>
+          </div>
+        </div>
+        <div class="nav-bar">
+          <div class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </div>
+          <h3>Settings</h3>
+        </div>
+        <div class="screen-content" style="overflow-y: auto; max-height: 580px;">
+          <div class="settings-group">
+            <div class="settings-group-label">API Configuration</div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Claude API Key</div>
+                <div class="setting-desc">sk-ant-...q4Rm</div>
+              </div>
+              <div class="setting-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Model</div>
+                <div class="setting-desc">Claude Sonnet 4</div>
+              </div>
+              <div class="setting-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-label">Processing</div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Batch Size</div>
+                <div class="setting-desc">Notes processed per API call</div>
+              </div>
+              <span class="setting-value">10</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Rate Limit Delay</div>
+                <div class="setting-desc">Pause between batches</div>
+              </div>
+              <span class="setting-value">2s</span>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-label">Tag Preferences</div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Max Tags per Note</div>
+                <div class="setting-desc">Limit suggested tags</div>
+              </div>
+              <span class="setting-value">5</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Use Existing Tags</div>
+                <div class="setting-desc">Prefer tags already in your vault</div>
+              </div>
+              <button class="setting-toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Gujarati Tag Names</div>
+                <div class="setting-desc">Tag GU notes in Gujarati script</div>
+              </div>
+              <button class="setting-toggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-label">Vault</div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Vault Path</div>
+                <div class="setting-desc">/Apps/Obsidian/My Knowledge Vault</div>
+              </div>
+              <div class="setting-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-icon-wrap red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+              </div>
+              <div class="setting-info">
+                <div class="setting-name">Re-sync Vault</div>
+                <div class="setting-desc">Fetch latest changes from Dropbox</div>
+              </div>
+              <div class="setting-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Dashboard tab switching
+document.getElementById('dash-tabs')?.addEventListener('click', function(e) {
+  const tab = e.target.closest('.dash-tab');
+  if (!tab) return;
+  this.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  const tabName = tab.dataset.tab;
+  ['overview', 'tags', 'links'].forEach(name => {
+    const el = document.getElementById('tab-' + name);
+    if (el) el.hidden = name !== tabName;
+  });
+});
+
+// Add tag interaction
+function handleAddTag() {
+  const chips = document.getElementById('tag-chips');
+  if (!chips) return;
+  const addBtn = chips.querySelector('.add-tag');
+  // Create an inline input
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.placeholder = '#new-tag';
+  input.style.cssText = 'font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;border:2px solid var(--accent);background:var(--surface);color:var(--fg);outline:none;width:100px;font-family:var(--font);';
+  chips.insertBefore(input, addBtn);
+  input.focus();
+
+  function commitTag() {
+    const val = input.value.trim();
+    if (val) {
+      const chip = document.createElement('button');
+      chip.className = 'tag-chip';
+      const tagName = val.startsWith('#') ? val : '#' + val;
+      chip.innerHTML = tagName + ' <span class="remove">&times;</span>';
+      chip.onclick = function() { this.classList.toggle('removed'); };
+      chips.insertBefore(chip, addBtn);
+    }
+    input.remove();
+  }
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); commitTag(); }
+    if (e.key === 'Escape') { input.remove(); }
+  });
+  input.addEventListener('blur', commitTag);
+}
+
+// Simulate approve -> next note
+let showingNext = false;
+function showNextNote() {
+  if (showingNext) return;
+  showingNext = true;
+  const card = document.getElementById('note-card-1');
+  if (!card) return;
+  card.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+  card.style.transform = 'translateX(-100%)';
+  card.style.opacity = '0';
+  setTimeout(() => {
+    // Show next note
+    const header = card.querySelector('.note-card-header');
+    const preview = card.querySelector('.note-preview');
+    const summary = card.querySelector('.note-summary p');
+    const langBadge = card.querySelector('.lang-badge');
+    const progressText = card.closest('.review-screen').querySelector('.review-progress-text');
+
+    header.querySelector('.note-title').textContent = 'Meeting notes Oct 2024';
+    langBadge.textContent = 'EN';
+    langBadge.className = 'lang-badge en';
+    preview.textContent = 'Discussed Q4 roadmap with the team. Key decisions: 1) Move to biweekly sprints, 2) Hire two more engineers, 3) Sunset the legacy dashboard by December. Action items for Chirantan: draft the hiring JD, set up new sprint board...';
+    summary.textContent = 'Team meeting covering Q4 planning decisions including sprint cadence changes, hiring plans, and legacy system sunset timeline.';
+    progressText.innerHTML = 'Note <strong>48</strong> of 947';
+
+    // Reset tags
+    const chips = document.getElementById('tag-chips');
+    const addBtn = chips.querySelector('.add-tag');
+    chips.querySelectorAll('.tag-chip:not(.add-tag)').forEach(c => c.remove());
+    ['#meeting-notes', '#q4-planning', '#roadmap', '#hiring'].forEach(tag => {
+      const chip = document.createElement('button');
+      chip.className = 'tag-chip';
+      chip.innerHTML = tag + ' <span class="remove">&times;</span>';
+      chip.onclick = function() { this.classList.toggle('removed'); };
+      chips.insertBefore(chip, addBtn);
+    });
+
+    // Reset wikilinks
+    const wikilinks = card.querySelectorAll('.wikilink-name');
+    const pcts = card.querySelectorAll('.wikilink-pct');
+    if (wikilinks[0]) { wikilinks[0].textContent = 'Q3 retrospective notes'; pcts[0].textContent = '89%'; }
+    if (wikilinks[1]) { wikilinks[1].textContent = 'Hiring plan 2024-2025'; pcts[1].textContent = '82%'; }
+    if (wikilinks[2]) { wikilinks[2].textContent = 'Sprint process ideas'; pcts[2].textContent = '67%'; }
+
+    const progressFill = card.closest('.review-screen').querySelector('.review-mini-progress-fill');
+    if (progressFill) progressFill.style.width = '5.1%';
+
+    card.style.transform = 'translateX(100%)';
+    card.style.opacity = '0';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        card.style.transform = 'translateX(0)';
+        card.style.opacity = '1';
+        showingNext = false;
+      });
+    });
+  }, 300);
+}
+</script>

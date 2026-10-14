@@ -1,0 +1,365 @@
+<title>Vault Bridge Flows</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: single-column flow diagrams, stacked vertically */
+  :root {
+    --bg: #fafaf9;
+    --fg: #1c1917;
+    --fg-muted: #78716c;
+    --surface: #ffffff;
+    --border: #e7e5e4;
+    --accent: #7c3aed;
+    --accent-light: #ede9fe;
+    --accent-mid: #a78bfa;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --info: #0284c7;
+    --info-light: #e0f2fe;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --flow-user: #7c3aed;
+    --flow-system: #0284c7;
+    --flow-external: #059669;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1917;
+      --fg: #fafaf9;
+      --fg-muted: #a8a29e;
+      --surface: #292524;
+      --border: #44403c;
+      --accent: #a78bfa;
+      --accent-light: #2e1065;
+      --accent-mid: #7c3aed;
+      --success: #34d399;
+      --success-light: #064e3b;
+      --info: #38bdf8;
+      --info-light: #0c4a6e;
+      --warn: #fbbf24;
+      --warn-light: #78350f;
+      --flow-user: #a78bfa;
+      --flow-system: #38bdf8;
+      --flow-external: #34d399;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1917;
+    --fg: #fafaf9;
+    --fg-muted: #a8a29e;
+    --surface: #292524;
+    --border: #44403c;
+    --accent: #a78bfa;
+    --accent-light: #2e1065;
+    --accent-mid: #7c3aed;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --info: #38bdf8;
+    --info-light: #0c4a6e;
+    --warn: #fbbf24;
+    --warn-light: #78350f;
+    --flow-user: #a78bfa;
+    --flow-system: #38bdf8;
+    --flow-external: #34d399;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 40px 0 12px;
+    text-wrap: balance;
+    color: var(--accent);
+  }
+  .subtitle {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+    margin: 0 0 32px;
+  }
+  figure {
+    margin: 0 0 20px;
+    overflow-x: auto;
+  }
+  figcaption {
+    font-size: 0.8125rem;
+    color: var(--fg-muted);
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 0 0 16px;
+    font-size: 0.8125rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+  }
+  .step-list li {
+    position: relative;
+    padding: 12px 12px 12px 40px;
+    margin-bottom: 2px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .step-list li::before {
+    content: attr(data-step);
+    position: absolute;
+    left: 8px;
+    top: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .step-user { background: var(--accent-light); }
+  .step-user::before { background: var(--accent); color: #fff; }
+  .step-system { background: var(--info-light); }
+  .step-system::before { background: var(--info); color: #fff; }
+  .step-external { background: var(--success-light); }
+  .step-external::before { background: var(--success); color: #fff; }
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  svg text {
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+</style>
+
+<h1>Vault Bridge</h1>
+<p class="subtitle">User flow &amp; data flow diagrams for the vault organizer</p>
+
+<!-- ========== USER FLOW ========== -->
+<h2>1. User Flow</h2>
+
+<div class="section-card">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--flow-user)"></div> User action</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--flow-system)"></div> System</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--flow-external)"></div> External service</div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 380 820" style="max-width:100%;height:auto;" role="img" aria-label="User flow from onboarding through Dropbox connection, vault scan, LLM categorization, note-by-note review, and applying changes back to Dropbox">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+          <polygon points="0 0, 10 3.5, 0 7" fill="currentColor"/>
+        </marker>
+        <marker id="arrow-accent" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+          <polygon points="0 0, 10 3.5, 0 7" fill="var(--accent)"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1: Open App -->
+      <rect x="90" y="10" width="200" height="44" rx="22" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="190" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="var(--flow-user)">Open app on phone</text>
+
+      <line x1="190" y1="54" x2="190" y2="78" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 2: Sign In -->
+      <rect x="90" y="80" width="200" height="44" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+      <text x="190" y="107" text-anchor="middle" font-size="12" fill="currentColor">Sign in / create account</text>
+
+      <line x1="190" y1="124" x2="190" y2="148" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 3: Connect Dropbox -->
+      <rect x="70" y="150" width="240" height="44" rx="8" fill="var(--success-light)" stroke="var(--success)" stroke-width="1.5"/>
+      <text x="190" y="177" text-anchor="middle" font-size="12" font-weight="500" fill="var(--flow-external)">Connect Dropbox (OAuth2)</text>
+
+      <line x1="190" y1="194" x2="190" y2="218" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 4: Select Vault -->
+      <rect x="70" y="220" width="240" height="44" rx="8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="190" y="247" text-anchor="middle" font-size="12" font-weight="500" fill="var(--flow-user)">Select vault folder</text>
+
+      <line x1="190" y1="264" x2="190" y2="288" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 5: Scan Vault -->
+      <rect x="70" y="290" width="240" height="44" rx="8" fill="var(--info-light)" stroke="var(--info)" stroke-width="1.5"/>
+      <text x="190" y="317" text-anchor="middle" font-size="12" font-weight="500" fill="var(--flow-system)">Scan vault &middot; index all .md files</text>
+
+      <line x1="190" y1="334" x2="190" y2="358" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 6: Dashboard -->
+      <rect x="55" y="360" width="270" height="56" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+      <text x="190" y="383" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Dashboard</text>
+      <text x="190" y="402" text-anchor="middle" font-size="11" fill="var(--fg-muted)">947 notes &middot; 12% tagged &middot; 0 linked</text>
+
+      <line x1="190" y1="416" x2="190" y2="440" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 7: Trigger Categorize -->
+      <rect x="60" y="442" width="260" height="44" rx="22" fill="var(--accent)" stroke="none"/>
+      <text x="190" y="469" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Start Categorization</text>
+
+      <line x1="190" y1="486" x2="190" y2="510" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 8: LLM Processing -->
+      <rect x="55" y="512" width="270" height="56" rx="8" fill="var(--info-light)" stroke="var(--info)" stroke-width="1.5" stroke-dasharray="6 3"/>
+      <text x="190" y="535" text-anchor="middle" font-size="12" font-weight="500" fill="var(--flow-system)">Claude API &middot; batch categorize</text>
+      <text x="190" y="554" text-anchor="middle" font-size="11" fill="var(--fg-muted)">tags + wikilinks + language detect</text>
+
+      <line x1="190" y1="568" x2="190" y2="592" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 9: Review Queue -->
+      <rect x="40" y="594" width="300" height="76" rx="8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="190" y="618" text-anchor="middle" font-size="13" font-weight="700" fill="var(--flow-user)">Review Queue (note by note)</text>
+      <text x="190" y="638" text-anchor="middle" font-size="11" fill="var(--fg-muted)">see content + suggestions</text>
+      <text x="190" y="656" text-anchor="middle" font-size="11" fill="var(--fg-muted)">Approve &middot; Edit &middot; Skip &middot; Reject</text>
+
+      <!-- Loop arrow -->
+      <path d="M 340 632 Q 360 632 360 612 Q 360 594 340 594" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+      <text x="368" y="618" font-size="9" fill="var(--accent)" font-style="italic">next</text>
+
+      <line x1="190" y1="670" x2="190" y2="694" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 10: Apply -->
+      <rect x="60" y="696" width="260" height="44" rx="22" fill="var(--success)" stroke="none"/>
+      <text x="190" y="723" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Apply Changes</text>
+
+      <line x1="190" y1="740" x2="190" y2="764" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Step 11: Write back -->
+      <rect x="55" y="766" width="270" height="44" rx="8" fill="var(--success-light)" stroke="var(--success)" stroke-width="1.5"/>
+      <text x="190" y="793" text-anchor="middle" font-size="12" font-weight="500" fill="var(--flow-external)">Write to Dropbox → Obsidian syncs</text>
+    </svg>
+    <figcaption>Complete user journey: connect, scan, categorize, review, apply. The review loop is the core interaction — every note passes through human approval.</figcaption>
+  </figure>
+</div>
+
+<!-- ========== DATA FLOW ========== -->
+<h2>2. Data Flow</h2>
+
+<div class="section-card">
+  <figure>
+    <svg viewBox="0 0 380 660" style="max-width:100%;height:auto;" role="img" aria-label="Data flow showing how note content moves from Dropbox through the backend, to Claude API for categorization, back to the database for review, and finally written back to Dropbox">
+      <defs>
+        <marker id="df-arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+          <polygon points="0 0, 10 3.5, 0 7" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- Phone -->
+      <rect x="130" y="10" width="120" height="48" rx="24" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="190" y="39" text-anchor="middle" font-size="12" font-weight="600" fill="var(--flow-user)">Phone Browser</text>
+
+      <line x1="190" y1="58" x2="190" y2="88" stroke="currentColor" stroke-width="1.5" marker-end="url(#df-arrow)"/>
+      <text x="198" y="78" font-size="9" fill="var(--fg-muted)">HTTPS</text>
+
+      <!-- Web App -->
+      <rect x="60" y="90" width="260" height="140" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+      <text x="190" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Vault Bridge (hosted)</text>
+      <line x1="80" y1="120" x2="300" y2="120" stroke="var(--border)" stroke-width="1"/>
+
+      <!-- Sub-components -->
+      <rect x="76" y="130" width="100" height="32" rx="6" fill="var(--info-light)" stroke="var(--info)" stroke-width="1"/>
+      <text x="126" y="150" text-anchor="middle" font-size="10" fill="var(--flow-system)">FastAPI</text>
+
+      <rect x="204" y="130" width="100" height="32" rx="6" fill="var(--info-light)" stroke="var(--info)" stroke-width="1"/>
+      <text x="254" y="150" text-anchor="middle" font-size="10" fill="var(--flow-system)">Celery Workers</text>
+
+      <rect x="76" y="174" width="100" height="32" rx="6" fill="var(--warn-light)" stroke="var(--warn)" stroke-width="1"/>
+      <text x="126" y="194" text-anchor="middle" font-size="10" fill="var(--warn)">PostgreSQL</text>
+
+      <rect x="204" y="174" width="100" height="32" rx="6" fill="var(--warn-light)" stroke="var(--warn)" stroke-width="1"/>
+      <text x="254" y="194" text-anchor="middle" font-size="10" fill="var(--warn)">Redis Queue</text>
+
+      <!-- Dropbox connection (left) -->
+      <rect x="10" y="290" width="140" height="48" rx="8" fill="var(--success-light)" stroke="var(--success)" stroke-width="1.5"/>
+      <text x="80" y="319" text-anchor="middle" font-size="12" font-weight="500" fill="var(--flow-external)">Dropbox API</text>
+
+      <line x1="126" y1="230" x2="80" y2="290" stroke="var(--success)" stroke-width="1.5" marker-end="url(#df-arrow)"/>
+      <text x="75" y="265" font-size="9" fill="var(--flow-external)" transform="rotate(-30 75 265)">read .md files</text>
+
+      <!-- Claude API (right) -->
+      <rect x="230" y="290" width="140" height="48" rx="8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="300" y="319" text-anchor="middle" font-size="12" font-weight="500" fill="var(--flow-user)">Claude API</text>
+
+      <line x1="254" y1="230" x2="300" y2="290" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#df-arrow)"/>
+      <text x="300" y="265" font-size="9" fill="var(--accent)" transform="rotate(30 300 265)">note content</text>
+
+      <!-- Data flow descriptions -->
+      <!-- Dropbox returns files -->
+      <line x1="80" y1="338" x2="80" y2="400" stroke="var(--success)" stroke-width="1.5" marker-end="url(#df-arrow)"/>
+
+      <rect x="10" y="402" width="140" height="64" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+      <text x="80" y="424" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">Raw Notes</text>
+      <text x="80" y="440" text-anchor="middle" font-size="9" fill="var(--fg-muted)">title, markdown body</text>
+      <text x="80" y="454" text-anchor="middle" font-size="9" fill="var(--fg-muted)">existing frontmatter</text>
+
+      <!-- Claude returns categorization -->
+      <line x1="300" y1="338" x2="300" y2="400" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#df-arrow)"/>
+
+      <rect x="230" y="402" width="140" height="64" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+      <text x="300" y="424" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">LLM Output</text>
+      <text x="300" y="440" text-anchor="middle" font-size="9" fill="var(--fg-muted)">tags, category, links</text>
+      <text x="300" y="454" text-anchor="middle" font-size="9" fill="var(--fg-muted)">summary, language</text>
+
+      <!-- Both feed into DB -->
+      <line x1="80" y1="466" x2="160" y2="510" stroke="currentColor" stroke-width="1.5" marker-end="url(#df-arrow)"/>
+      <line x1="300" y1="466" x2="220" y2="510" stroke="currentColor" stroke-width="1.5" marker-end="url(#df-arrow)"/>
+
+      <rect x="100" y="512" width="180" height="44" rx="8" fill="var(--warn-light)" stroke="var(--warn)" stroke-width="1.5"/>
+      <text x="190" y="539" text-anchor="middle" font-size="12" font-weight="600" fill="var(--warn)">Review Queue (DB)</text>
+
+      <line x1="190" y1="556" x2="190" y2="586" stroke="currentColor" stroke-width="1.5" marker-end="url(#df-arrow)"/>
+      <text x="198" y="576" font-size="9" fill="var(--fg-muted)">approved</text>
+
+      <!-- Write back -->
+      <rect x="100" y="588" width="180" height="56" rx="8" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="190" y="612" text-anchor="middle" font-size="12" font-weight="600" fill="var(--flow-external)">Write to Dropbox</text>
+      <text x="190" y="630" text-anchor="middle" font-size="10" fill="var(--fg-muted)">updated frontmatter + [[links]]</text>
+    </svg>
+    <figcaption>Data path: notes read from Dropbox, sent to Claude for categorization, staged in DB for review, approved changes written back. Obsidian picks up changes via its Dropbox sync.</figcaption>
+  </figure>
+</div>
+
+<!-- ========== KEY DECISIONS ========== -->
+<h2>3. Key Architecture Decisions</h2>
+
+<div class="section-card">
+  <ol class="step-list">
+    <li class="step-external" data-step="1"><strong>Dropbox as vault bridge</strong> — Obsidian has native Dropbox sync. We read/write via Dropbox API, Obsidian picks up changes automatically. No custom sync needed.</li>
+    <li class="step-system" data-step="2"><strong>Non-destructive writes</strong> — we only modify YAML frontmatter and append wikilink sections. Original note content is never altered. Every change is reversible.</li>
+    <li class="step-user" data-step="3"><strong>Batch + queue pattern</strong> — Celery workers process notes through Claude API in batches. User can close the app and come back when categorization is done (push notification).</li>
+    <li class="step-system" data-step="4"><strong>Idempotent operations</strong> — re-running categorization on an already-processed note merges rather than overwrites. Tags accumulate, links don't duplicate.</li>
+    <li class="step-external" data-step="5"><strong>Language-aware tagging</strong> — Claude detects English/Gujarati/transliterated and produces English tags for searchability while preserving original content language.</li>
+  </ol>
+</div>

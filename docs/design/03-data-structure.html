@@ -1,0 +1,1157 @@
+<title>Vault Bridge Data Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: single-column technical document, max 860px, generous vertical rhythm */
+:root {
+  --bg: #fafaf8;
+  --bg-surface: #f0efec;
+  --bg-code: #e8e6e1;
+  --fg: #1a1917;
+  --fg-muted: #6b6860;
+  --fg-faint: #9e9a90;
+  --accent: #b8860b;
+  --accent-soft: #b8860b1a;
+  --accent-hover: #9a7009;
+  --border: #d5d2ca;
+  --border-light: #e5e3dc;
+  --code-keyword: #7c3aed;
+  --code-string: #0f766e;
+  --code-comment: #9e9a90;
+  --code-tag: #b8860b;
+  --code-attr: #2563eb;
+  --diff-add-bg: #dcfce7;
+  --diff-add-border: #86efac;
+  --diff-remove-bg: #fef2f2;
+  --diff-remove-border: #fca5a5;
+  --table-header-bg: #f0efec;
+  --table-stripe: #f7f6f4;
+  --shadow: 0 1px 3px rgba(26,25,23,0.06);
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141311;
+    --bg-surface: #1e1d1a;
+    --bg-code: #252420;
+    --fg: #e8e6e1;
+    --fg-muted: #a09c93;
+    --fg-faint: #6b6860;
+    --accent: #daa520;
+    --accent-soft: #daa5201a;
+    --accent-hover: #f0c040;
+    --border: #333028;
+    --border-light: #2a2824;
+    --code-keyword: #a78bfa;
+    --code-string: #5eead4;
+    --code-comment: #6b6860;
+    --code-tag: #daa520;
+    --code-attr: #60a5fa;
+    --diff-add-bg: #052e16;
+    --diff-add-border: #166534;
+    --diff-remove-bg: #2a0a0a;
+    --diff-remove-border: #7f1d1d;
+    --table-header-bg: #1e1d1a;
+    --table-stripe: #1a1917;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141311;
+  --bg-surface: #1e1d1a;
+  --bg-code: #252420;
+  --fg: #e8e6e1;
+  --fg-muted: #a09c93;
+  --fg-faint: #6b6860;
+  --accent: #daa520;
+  --accent-soft: #daa5201a;
+  --accent-hover: #f0c040;
+  --border: #333028;
+  --border-light: #2a2824;
+  --code-keyword: #a78bfa;
+  --code-string: #5eead4;
+  --code-comment: #6b6860;
+  --code-tag: #daa520;
+  --code-attr: #60a5fa;
+  --diff-add-bg: #052e16;
+  --diff-add-border: #166534;
+  --diff-remove-bg: #2a0a0a;
+  --diff-remove-border: #7f1d1d;
+  --table-header-bg: #1e1d1a;
+  --table-stripe: #1a1917;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 2rem 4rem;
+}
+
+/* Typography scale */
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 2rem 0 0.75rem;
+  color: var(--fg);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.subtitle {
+  color: var(--fg-muted);
+  font-size: 1.05rem;
+  margin: 0 0 2.5rem;
+  line-height: 1.6;
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2em 0.6em;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+
+/* Code blocks */
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: var(--bg-code);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 0 0 1.25rem;
+  tab-size: 2;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-code);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Syntax highlighting classes */
+.kw { color: var(--code-keyword); font-weight: 500; }
+.str { color: var(--code-string); }
+.cmt { color: var(--code-comment); font-style: italic; }
+.tag { color: var(--code-tag); }
+.attr { color: var(--code-attr); }
+.num { color: var(--accent); }
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  background: var(--table-header-bg);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background: var(--table-stripe);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+td code {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Comparison blocks */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comparison-panel {
+  min-width: 0;
+}
+
+.comparison-panel pre {
+  margin-bottom: 0;
+}
+
+.panel-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.panel-label.before { color: var(--fg-faint); }
+.panel-label.after { color: var(--accent); }
+
+/* Diff-like styling */
+.line-add {
+  background: var(--diff-add-bg);
+  display: block;
+  margin: 0 -1.25rem;
+  padding: 0 1.25rem;
+  border-left: 3px solid var(--diff-add-border);
+}
+
+/* Info callouts */
+.callout {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0 1.5rem;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.9rem;
+  color: var(--fg);
+}
+
+.callout strong {
+  color: var(--accent);
+}
+
+/* Tag tree */
+.tag-tree {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 2;
+  padding: 1rem 0;
+}
+
+.tag-tree .branch {
+  color: var(--fg-faint);
+}
+
+.tag-tree .leaf {
+  color: var(--code-string);
+}
+
+.tag-tree .parent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ER Diagram */
+.er-diagram {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+}
+
+.er-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Flow diagram */
+.flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 1.5rem 0;
+}
+
+.flow-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  position: relative;
+}
+
+.flow-marker {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-connector {
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  width: 2px;
+  height: calc(100% - 16px);
+  background: var(--border);
+}
+
+.flow-step:last-child .flow-connector { display: none; }
+
+.flow-content {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 1.5rem;
+}
+
+.flow-content h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0.25rem 0 0.25rem;
+}
+
+.flow-content p {
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+/* Rule list */
+.rule-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rule-list li {
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-surface);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.rule-list li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 0.55em;
+}
+
+/* Section nav */
+.toc {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin: 0 0 2.5rem;
+}
+
+.toc-title {
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin-bottom: 0.75rem;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.toc a {
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s;
+}
+
+.toc a:hover { color: var(--accent); }
+.toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* Utility */
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+
+/* Inline enum list */
+.enum-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem;
+}
+
+.enum-list li {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--bg-code);
+  border: 1px solid var(--border-light);
+  padding: 0.2em 0.5em;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+
+<div class="container">
+
+<h1>Vault Bridge Data Model</h1>
+<p class="subtitle">
+  Data structures, schemas, and organization strategy for processing Obsidian vaults stored on Dropbox via Claude API categorization.
+</p>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#note-structure">Obsidian Note Structure (Before &amp; After)</a></li>
+    <li><a href="#frontmatter">YAML Frontmatter Schema</a></li>
+    <li><a href="#wikilinks">Wikilink Strategy</a></li>
+    <li><a href="#taxonomy">Tag Taxonomy</a></li>
+    <li><a href="#database">Database Schema (PostgreSQL)</a></li>
+    <li><a href="#write-strategy">Non-Destructive Write Strategy</a></li>
+  </ol>
+</nav>
+
+
+<!-- Section 1: Note Structure -->
+<h2 id="note-structure">1. Obsidian Note Structure</h2>
+<p>Vault Bridge reads each markdown file, sends its content to Claude API for analysis, and writes structured metadata back. The original note body is never modified — only YAML frontmatter is inserted or updated, and a <code>## Related Notes</code> section is appended at the end.</p>
+
+<h3>English Note Example</h3>
+<div class="comparison">
+  <div class="comparison-panel">
+    <div class="panel-label before">Before processing</div>
+    <pre><code><span class="cmt"># Meeting notes</span>
+talked to john about the project
+timeline is tight, need to ship by Q4
+he said the API integration is behind schedule
+maybe we should bring in another engineer
+
+action items:
+- follow up with design team
+- schedule standup for next week</code></pre>
+  </div>
+  <div class="comparison-panel">
+    <div class="panel-label after">After processing</div>
+    <pre><code><span class="tag">---</span>
+<span class="attr">tags</span>:
+<span class="line-add">  - <span class="str">meetings</span></span>
+<span class="line-add">  - <span class="str">project-alpha</span></span>
+<span class="line-add">  - <span class="str">work</span></span>
+<span class="attr">language</span>: <span class="str">en</span>
+<span class="attr">vault-bridge-processed</span>: <span class="num">2024-10-14</span>
+<span class="attr">summary</span>: <span class="str">"Discussion with John about
+  Project Alpha timeline and
+  deliverables"</span>
+<span class="attr">category</span>: <span class="str">work</span>
+<span class="attr">confidence</span>: <span class="num">0.92</span>
+<span class="tag">---</span>
+<span class="cmt"># Meeting notes</span>
+talked to john about the project
+timeline is tight, need to ship by Q4
+he said the API integration is behind
+schedule maybe we should bring in
+another engineer
+
+action items:
+- follow up with design team
+- schedule standup for next week
+
+<span class="line-add"><span class="cmt">## Related Notes</span></span>
+<span class="line-add">- <span class="attr">[[Project Alpha Roadmap]]</span></span>
+<span class="line-add">- <span class="attr">[[John Contact Info]]</span></span>
+<span class="line-add">- <span class="attr">[[Q4 Engineering Priorities]]</span></span></code></pre>
+  </div>
+</div>
+
+<h3>Gujarati Note Example</h3>
+<p>Notes written in Gujarati (or transliterated Gujarati) are detected and tagged accordingly. The <code>language</code> field distinguishes native script, transliteration, and mixed content. Tags and summaries are always in English for cross-vault consistency.</p>
+
+<div class="comparison">
+  <div class="comparison-panel">
+    <div class="panel-label before">Before processing</div>
+    <pre><code><span class="cmt"># દાદીમાની રેસીપી</span>
+
+ઊંધિયું બનાવવાની રીત:
+- વાલોળ, રીંગણ, બટાકા, રતાળુ
+- મેથીના ગોટા
+- લીલા મરચાં, આદુ, લસણ
+- ધાણાજીરુ, હળદર
+
+ધીમા તાપે 2 કલાક રાંધવું
+baa kahe che ke haldi vadhare
+nakhva thi colour saaru aave</code></pre>
+  </div>
+  <div class="comparison-panel">
+    <div class="panel-label after">After processing</div>
+    <pre><code><span class="tag">---</span>
+<span class="attr">tags</span>:
+<span class="line-add">  - <span class="str">recipe</span></span>
+<span class="line-add">  - <span class="str">gujarati-cuisine</span></span>
+<span class="line-add">  - <span class="str">family</span></span>
+<span class="attr">language</span>: <span class="str">mixed</span>
+<span class="attr">vault-bridge-processed</span>: <span class="num">2024-10-14</span>
+<span class="attr">summary</span>: <span class="str">"Grandmother's undhiyu
+  recipe with traditional
+  ingredients and cooking method"</span>
+<span class="attr">category</span>: <span class="str">personal</span>
+<span class="attr">confidence</span>: <span class="num">0.88</span>
+<span class="tag">---</span>
+<span class="cmt"># દાદીમાની રેસીપી</span>
+
+ઊંધિયું બનાવવાની રીત:
+- વાલોળ, રીંગણ, બટાકા, રતાળુ
+- મેથીના ગોટા
+- લીલા મરચાં, આદુ, લસણ
+- ધાણાજીરુ, હળદર
+
+ધીમા તાપે 2 કલાક રાંધવું
+baa kahe che ke haldi vadhare
+nakhva thi colour saaru aave
+
+<span class="line-add"><span class="cmt">## Related Notes</span></span>
+<span class="line-add">- <span class="attr">[[Gujarati Recipes Index]]</span></span>
+<span class="line-add">- <span class="attr">[[Family Recipes]]</span></span></code></pre>
+  </div>
+</div>
+
+<div class="callout">
+  <strong>Language detection:</strong> The note above mixes Gujarati script with transliterated Gujarati ("baa kahe che..."), so it is classified as <code>mixed</code>. A note written entirely in Gujarati script would be <code>gu</code>, while one written entirely in Latin-transliterated Gujarati would be <code>gu-translit</code>.
+</div>
+
+
+<!-- Section 2: Frontmatter Schema -->
+<h2 id="frontmatter">2. YAML Frontmatter Schema</h2>
+<p>Vault Bridge adds or updates only the fields below. Any existing frontmatter fields not in this list are preserved as-is.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tags</code></td>
+        <td><code>string[]</code></td>
+        <td>Array of lowercase, hyphenated, English-only tags. Merged with existing tags (never removes user-created tags).</td>
+      </tr>
+      <tr>
+        <td><code>language</code></td>
+        <td><code>enum</code></td>
+        <td>Detected language of the note content. Does not affect the note body.</td>
+      </tr>
+      <tr>
+        <td><code>vault-bridge-processed</code></td>
+        <td><code>date</code></td>
+        <td>ISO 8601 date (YYYY-MM-DD) of last Vault Bridge processing run.</td>
+      </tr>
+      <tr>
+        <td><code>summary</code></td>
+        <td><code>string</code></td>
+        <td>1-2 sentence summary in English. Quoted YAML string. Maximum 200 characters.</td>
+      </tr>
+      <tr>
+        <td><code>category</code></td>
+        <td><code>enum</code></td>
+        <td>Primary classification. Exactly one value per note.</td>
+      </tr>
+      <tr>
+        <td><code>confidence</code></td>
+        <td><code>float</code></td>
+        <td>LLM confidence score (0.0 to 1.0) for the overall categorization. Notes below 0.6 are flagged for human review.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Language Values</h3>
+<ul class="enum-list">
+  <li>en</li>
+  <li>gu</li>
+  <li>gu-translit</li>
+  <li>mixed</li>
+</ul>
+
+<h3>Category Values</h3>
+<ul class="enum-list">
+  <li>work</li>
+  <li>personal</li>
+  <li>reference</li>
+  <li>creative</li>
+  <li>journal</li>
+  <li>finance</li>
+  <li>health</li>
+  <li>learning</li>
+</ul>
+
+<h3>Merge Behavior</h3>
+<pre><code><span class="cmt"># Existing frontmatter (user-created)</span>
+<span class="tag">---</span>
+<span class="attr">tags</span>:
+  - <span class="str">important</span>
+  - <span class="str">review-later</span>
+<span class="attr">aliases</span>: [<span class="str">"meeting notes oct"</span>]
+<span class="tag">---</span>
+
+<span class="cmt"># After Vault Bridge processing — merged result</span>
+<span class="tag">---</span>
+<span class="attr">tags</span>:
+  - <span class="str">important</span>           <span class="cmt"># preserved (user-created)</span>
+  - <span class="str">review-later</span>        <span class="cmt"># preserved (user-created)</span>
+<span class="line-add">  - <span class="str">meetings</span>             <span class="cmt"># added by Vault Bridge</span></span>
+<span class="line-add">  - <span class="str">project-alpha</span>        <span class="cmt"># added by Vault Bridge</span></span>
+<span class="attr">aliases</span>: [<span class="str">"meeting notes oct"</span>]  <span class="cmt"># untouched</span>
+<span class="line-add"><span class="attr">language</span>: <span class="str">en</span></span>
+<span class="line-add"><span class="attr">vault-bridge-processed</span>: <span class="num">2024-10-14</span></span>
+<span class="line-add"><span class="attr">summary</span>: <span class="str">"Discussion with John..."</span></span>
+<span class="line-add"><span class="attr">category</span>: <span class="str">work</span></span>
+<span class="line-add"><span class="attr">confidence</span>: <span class="num">0.92</span></span>
+<span class="tag">---</span></code></pre>
+
+
+<!-- Section 3: Wikilink Strategy -->
+<h2 id="wikilinks">3. Wikilink Strategy</h2>
+
+<p>Vault Bridge suggests bidirectional wikilinks based on semantic similarity between notes. Links are always appended — never injected into existing prose.</p>
+
+<h3>Placement Rules</h3>
+<ul class="rule-list">
+  <li>Wikilinks are appended in a <code>## Related Notes</code> section at the bottom of the file</li>
+  <li>If a <code>## Related Notes</code> section already exists, new links are merged in (duplicates are skipped)</li>
+  <li>Links are never inserted inline within the note body</li>
+  <li>The section is placed after all existing content, separated by one blank line</li>
+</ul>
+
+<h3>Relevance Scoring</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Threshold</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>&gt; 0.9</code></td>
+        <td>Auto-link (high confidence, clearly related notes)</td>
+      </tr>
+      <tr>
+        <td><code>0.7 - 0.9</code></td>
+        <td>Suggest link (added as a pending suggestion in the UI)</td>
+      </tr>
+      <tr>
+        <td><code>&lt; 0.7</code></td>
+        <td>Discard (not relevant enough to surface)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Constraints</h3>
+<ul class="rule-list">
+  <li>Maximum 5 suggested links per note (ranked by confidence)</li>
+  <li>Links only reference notes that exist in the vault (no broken links)</li>
+  <li>Bidirectional: if Note A links to Note B, Note B gets a reciprocal link to Note A</li>
+  <li>Self-links are excluded</li>
+  <li>User-created wikilinks elsewhere in the note are never modified or removed</li>
+</ul>
+
+<h3>Output Format</h3>
+<pre><code><span class="cmt">## Related Notes</span>
+- <span class="attr">[[Project Alpha Roadmap]]</span>        <span class="cmt">&lt;!-- confidence: 0.95 --&gt;</span>
+- <span class="attr">[[John Contact Info]]</span>             <span class="cmt">&lt;!-- confidence: 0.87 --&gt;</span>
+- <span class="attr">[[Q4 Engineering Priorities]]</span>     <span class="cmt">&lt;!-- confidence: 0.82 --&gt;</span></code></pre>
+
+<div class="callout">
+  <strong>Confidence comments</strong> are embedded as HTML comments within the markdown so they're invisible in Obsidian's reading view but inspectable in source mode. They can be stripped by a post-processing flag if the user prefers clean output.
+</div>
+
+
+<!-- Section 4: Tag Taxonomy -->
+<h2 id="taxonomy">4. Tag Taxonomy</h2>
+<p>Tags use a flat structure in Obsidian (no <code>parent/child</code> nesting). Hierarchy is expressed through folder organization instead. This keeps tags portable and avoids coupling to Obsidian-specific nested tag syntax.</p>
+
+<h3>Tag Normalization Rules</h3>
+<ul class="rule-list">
+  <li>Lowercase only: <code>Meeting Notes</code> becomes <code>meeting-notes</code></li>
+  <li>Hyphens replace spaces and underscores: <code>project_alpha</code> becomes <code>project-alpha</code></li>
+  <li>English only: Gujarati content is tagged with English terms for cross-vault searchability</li>
+  <li>No special characters: <code>#</code>, <code>/</code>, <code>.</code> are stripped</li>
+  <li>De-duplicated on merge: existing tags matching a new tag (case-insensitive) are not duplicated</li>
+  <li>Maximum 8 tags per note (including user-created tags)</li>
+</ul>
+
+<h3>Tag Tree</h3>
+<p>The eight core categories serve as conceptual parents. LLM-generated sub-tags fall under these buckets. The tags themselves are flat — this tree shows the intended grouping, not Obsidian hierarchy.</p>
+
+<div class="tag-tree">
+<pre><code><span class="parent">work</span>
+<span class="branch">  ├── </span><span class="leaf">meetings</span>
+<span class="branch">  ├── </span><span class="leaf">project-alpha</span>
+<span class="branch">  ├── </span><span class="leaf">standup</span>
+<span class="branch">  ├── </span><span class="leaf">code-review</span>
+<span class="branch">  └── </span><span class="leaf">hiring</span>
+
+<span class="parent">personal</span>
+<span class="branch">  ├── </span><span class="leaf">family</span>
+<span class="branch">  ├── </span><span class="leaf">recipe</span>
+<span class="branch">  ├── </span><span class="leaf">gujarati-cuisine</span>
+<span class="branch">  ├── </span><span class="leaf">travel</span>
+<span class="branch">  └── </span><span class="leaf">home</span>
+
+<span class="parent">reference</span>
+<span class="branch">  ├── </span><span class="leaf">documentation</span>
+<span class="branch">  ├── </span><span class="leaf">api-reference</span>
+<span class="branch">  ├── </span><span class="leaf">cheatsheet</span>
+<span class="branch">  └── </span><span class="leaf">bookmark</span>
+
+<span class="parent">creative</span>
+<span class="branch">  ├── </span><span class="leaf">writing</span>
+<span class="branch">  ├── </span><span class="leaf">poetry</span>
+<span class="branch">  ├── </span><span class="leaf">music</span>
+<span class="branch">  └── </span><span class="leaf">photography</span>
+
+<span class="parent">journal</span>
+<span class="branch">  ├── </span><span class="leaf">daily</span>
+<span class="branch">  ├── </span><span class="leaf">reflection</span>
+<span class="branch">  ├── </span><span class="leaf">gratitude</span>
+<span class="branch">  └── </span><span class="leaf">dream</span>
+
+<span class="parent">finance</span>
+<span class="branch">  ├── </span><span class="leaf">budget</span>
+<span class="branch">  ├── </span><span class="leaf">investment</span>
+<span class="branch">  ├── </span><span class="leaf">tax</span>
+<span class="branch">  └── </span><span class="leaf">expense</span>
+
+<span class="parent">health</span>
+<span class="branch">  ├── </span><span class="leaf">workout</span>
+<span class="branch">  ├── </span><span class="leaf">nutrition</span>
+<span class="branch">  ├── </span><span class="leaf">meditation</span>
+<span class="branch">  └── </span><span class="leaf">medical</span>
+
+<span class="parent">learning</span>
+<span class="branch">  ├── </span><span class="leaf">course-notes</span>
+<span class="branch">  ├── </span><span class="leaf">book-notes</span>
+<span class="branch">  ├── </span><span class="leaf">tutorial</span>
+<span class="branch">  └── </span><span class="leaf">research</span></code></pre>
+</div>
+
+
+<!-- Section 5: Database Schema -->
+<h2 id="database">5. Database Schema (PostgreSQL)</h2>
+<p>Five tables track vault state, note metadata, and AI-generated suggestions. The database serves as both a processing queue and a rollback store — it never replaces Obsidian as the source of truth.</p>
+
+<h3>Entity Relationship Diagram</h3>
+<div class="er-diagram">
+  <svg viewBox="0 0 780 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Entity relationship diagram showing five tables: users, vaults, notes, suggestions, and processing_jobs">
+    <!-- users table -->
+    <rect x="10" y="20" width="180" height="130" rx="4" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="10" y="20" width="180" height="32" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+    <rect x="10" y="48" width="180" height="4" fill="var(--accent)"/>
+    <text x="100" y="42" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--bg)">users</text>
+    <text x="22" y="72" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--accent)">PK</tspan> id uuid</text>
+    <text x="22" y="90" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   email varchar</text>
+    <text x="22" y="108" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   dropbox_token text</text>
+    <text x="22" y="126" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   created_at timestamptz</text>
+
+    <!-- vaults table -->
+    <rect x="280" y="20" width="210" height="148" rx="4" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="280" y="20" width="210" height="32" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+    <rect x="280" y="48" width="210" height="4" fill="var(--accent)"/>
+    <text x="385" y="42" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--bg)">vaults</text>
+    <text x="292" y="72" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--accent)">PK</tspan> id uuid</text>
+    <text x="292" y="90" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--code-attr)">FK</tspan> user_id uuid</text>
+    <text x="292" y="108" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   dropbox_path text</text>
+    <text x="292" y="126" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   name varchar</text>
+    <text x="292" y="144" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   last_synced timestamptz</text>
+
+    <!-- Relationship: users -> vaults -->
+    <line x1="190" y1="80" x2="280" y2="80" stroke="var(--fg-faint)" stroke-width="1.5"/>
+    <circle cx="190" cy="80" r="3" fill="var(--fg-faint)"/>
+    <polygon points="272,76 280,80 272,84" fill="var(--fg-faint)"/>
+    <text x="235" y="73" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--fg-faint)">1:N</text>
+
+    <!-- notes table -->
+    <rect x="290" y="220" width="220" height="200" rx="4" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="290" y="220" width="220" height="32" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+    <rect x="290" y="248" width="220" height="4" fill="var(--accent)"/>
+    <text x="400" y="242" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--bg)">notes</text>
+    <text x="302" y="272" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--accent)">PK</tspan> id uuid</text>
+    <text x="302" y="290" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--code-attr)">FK</tspan> vault_id uuid</text>
+    <text x="302" y="308" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   dropbox_path text</text>
+    <text x="302" y="326" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   title varchar</text>
+    <text x="302" y="344" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   content_hash char(64)</text>
+    <text x="302" y="362" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   language enum</text>
+    <text x="302" y="380" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   status enum</text>
+    <text x="302" y="398" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   original_frontmatter text</text>
+
+    <!-- Relationship: vaults -> notes -->
+    <line x1="385" y1="168" x2="385" y2="220" stroke="var(--fg-faint)" stroke-width="1.5"/>
+    <circle cx="385" cy="168" r="3" fill="var(--fg-faint)"/>
+    <polygon points="381,212 385,220 389,212" fill="var(--fg-faint)"/>
+    <text x="396" y="198" font-family="var(--font-mono)" font-size="9" fill="var(--fg-faint)">1:N</text>
+
+    <!-- suggestions table -->
+    <rect x="570" y="220" width="200" height="200" rx="4" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="570" y="220" width="200" height="32" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+    <rect x="570" y="248" width="200" height="4" fill="var(--accent)"/>
+    <text x="670" y="242" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--bg)">suggestions</text>
+    <text x="582" y="272" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--accent)">PK</tspan> id uuid</text>
+    <text x="582" y="290" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--code-attr)">FK</tspan> note_id uuid</text>
+    <text x="582" y="308" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   type enum</text>
+    <text x="582" y="326" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   value text</text>
+    <text x="582" y="344" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   confidence float</text>
+    <text x="582" y="362" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   status enum</text>
+    <text x="582" y="380" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   created_at timestamptz</text>
+    <text x="582" y="398" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   reviewed_at timestamptz</text>
+
+    <!-- Relationship: notes -> suggestions -->
+    <line x1="510" y1="320" x2="570" y2="320" stroke="var(--fg-faint)" stroke-width="1.5"/>
+    <circle cx="510" cy="320" r="3" fill="var(--fg-faint)"/>
+    <polygon points="562,316 570,320 562,324" fill="var(--fg-faint)"/>
+    <text x="540" y="313" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--fg-faint)">1:N</text>
+
+    <!-- processing_jobs table -->
+    <rect x="10" y="310" width="230" height="200" rx="4" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="10" y="310" width="230" height="32" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+    <rect x="10" y="338" width="230" height="4" fill="var(--accent)"/>
+    <text x="125" y="332" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="600" fill="var(--bg)">processing_jobs</text>
+    <text x="22" y="362" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--accent)">PK</tspan> id uuid</text>
+    <text x="22" y="380" font-family="var(--font-mono)" font-size="11" fill="var(--fg)"><tspan font-weight="600" fill="var(--code-attr)">FK</tspan> vault_id uuid</text>
+    <text x="22" y="398" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   status enum</text>
+    <text x="22" y="416" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   total_notes int</text>
+    <text x="22" y="434" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   processed_count int</text>
+    <text x="22" y="452" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   started_at timestamptz</text>
+    <text x="22" y="470" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   completed_at timestamptz</text>
+    <text x="22" y="488" font-family="var(--font-mono)" font-size="11" fill="var(--fg)">   error_log jsonb</text>
+
+    <!-- Relationship: vaults -> processing_jobs -->
+    <path d="M 340,168 L 340,195 L 125,195 L 125,310" stroke="var(--fg-faint)" stroke-width="1.5" fill="none"/>
+    <circle cx="340" cy="168" r="3" fill="var(--fg-faint)"/>
+    <polygon points="121,302 125,310 129,302" fill="var(--fg-faint)"/>
+    <text x="138" y="210" font-family="var(--font-mono)" font-size="9" fill="var(--fg-faint)">1:N</text>
+  </svg>
+</div>
+
+<h3>Enum Definitions</h3>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Enum</th>
+        <th>Values</th>
+        <th>Used In</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>note_status</code></td>
+        <td><code>pending</code> <code>processing</code> <code>processed</code> <code>error</code> <code>skipped</code></td>
+        <td>notes.status</td>
+      </tr>
+      <tr>
+        <td><code>suggestion_type</code></td>
+        <td><code>tag</code> <code>wikilink</code> <code>summary</code> <code>category</code></td>
+        <td>suggestions.type</td>
+      </tr>
+      <tr>
+        <td><code>suggestion_status</code></td>
+        <td><code>pending</code> <code>approved</code> <code>rejected</code> <code>edited</code></td>
+        <td>suggestions.status</td>
+      </tr>
+      <tr>
+        <td><code>job_status</code></td>
+        <td><code>queued</code> <code>running</code> <code>completed</code> <code>failed</code> <code>cancelled</code></td>
+        <td>processing_jobs.status</td>
+      </tr>
+      <tr>
+        <td><code>language_code</code></td>
+        <td><code>en</code> <code>gu</code> <code>gu-translit</code> <code>mixed</code></td>
+        <td>notes.language</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>SQL Definition</h3>
+<pre><code><span class="kw">CREATE TYPE</span> note_status <span class="kw">AS ENUM</span> (
+  <span class="str">'pending'</span>, <span class="str">'processing'</span>, <span class="str">'processed'</span>, <span class="str">'error'</span>, <span class="str">'skipped'</span>
+);
+
+<span class="kw">CREATE TYPE</span> suggestion_type <span class="kw">AS ENUM</span> (
+  <span class="str">'tag'</span>, <span class="str">'wikilink'</span>, <span class="str">'summary'</span>, <span class="str">'category'</span>
+);
+
+<span class="kw">CREATE TYPE</span> suggestion_status <span class="kw">AS ENUM</span> (
+  <span class="str">'pending'</span>, <span class="str">'approved'</span>, <span class="str">'rejected'</span>, <span class="str">'edited'</span>
+);
+
+<span class="kw">CREATE TABLE</span> users (
+  id          uuid <span class="kw">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  email       varchar(<span class="num">255</span>) <span class="kw">UNIQUE NOT NULL</span>,
+  dropbox_token text,
+  created_at  timestamptz <span class="kw">DEFAULT</span> now()
+);
+
+<span class="kw">CREATE TABLE</span> vaults (
+  id          uuid <span class="kw">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  user_id     uuid <span class="kw">REFERENCES</span> users(id) <span class="kw">ON DELETE CASCADE</span>,
+  dropbox_path text <span class="kw">NOT NULL</span>,
+  name        varchar(<span class="num">255</span>) <span class="kw">NOT NULL</span>,
+  last_synced timestamptz,
+  <span class="kw">UNIQUE</span>(user_id, dropbox_path)
+);
+
+<span class="kw">CREATE TABLE</span> notes (
+  id          uuid <span class="kw">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  vault_id    uuid <span class="kw">REFERENCES</span> vaults(id) <span class="kw">ON DELETE CASCADE</span>,
+  dropbox_path text <span class="kw">NOT NULL</span>,
+  title       varchar(<span class="num">500</span>),
+  content_hash char(<span class="num">64</span>),         <span class="cmt">-- SHA-256 for change detection</span>
+  language    language_code,
+  status      note_status <span class="kw">DEFAULT</span> <span class="str">'pending'</span>,
+  original_frontmatter text,     <span class="cmt">-- rollback store</span>
+  <span class="kw">UNIQUE</span>(vault_id, dropbox_path)
+);
+
+<span class="kw">CREATE TABLE</span> suggestions (
+  id          uuid <span class="kw">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  note_id     uuid <span class="kw">REFERENCES</span> notes(id) <span class="kw">ON DELETE CASCADE</span>,
+  type        suggestion_type <span class="kw">NOT NULL</span>,
+  value       text <span class="kw">NOT NULL</span>,
+  confidence  float <span class="kw">CHECK</span> (confidence >= <span class="num">0</span> <span class="kw">AND</span> confidence <= <span class="num">1</span>),
+  status      suggestion_status <span class="kw">DEFAULT</span> <span class="str">'pending'</span>,
+  created_at  timestamptz <span class="kw">DEFAULT</span> now(),
+  reviewed_at timestamptz
+);
+
+<span class="kw">CREATE TABLE</span> processing_jobs (
+  id              uuid <span class="kw">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  vault_id        uuid <span class="kw">REFERENCES</span> vaults(id) <span class="kw">ON DELETE CASCADE</span>,
+  status          job_status <span class="kw">DEFAULT</span> <span class="str">'queued'</span>,
+  total_notes     int <span class="kw">DEFAULT</span> <span class="num">0</span>,
+  processed_count int <span class="kw">DEFAULT</span> <span class="num">0</span>,
+  started_at      timestamptz,
+  completed_at    timestamptz,
+  error_log       jsonb <span class="kw">DEFAULT</span> <span class="str">'[]'</span>::jsonb
+);
+
+<span class="cmt">-- Key indexes for query performance</span>
+<span class="kw">CREATE INDEX</span> idx_notes_vault_status
+  <span class="kw">ON</span> notes(vault_id, status);
+<span class="kw">CREATE INDEX</span> idx_notes_content_hash
+  <span class="kw">ON</span> notes(content_hash);
+<span class="kw">CREATE INDEX</span> idx_suggestions_note_status
+  <span class="kw">ON</span> suggestions(note_id, status);</code></pre>
+
+
+<!-- Section 6: Non-Destructive Write Strategy -->
+<h2 id="write-strategy">6. Non-Destructive Write Strategy</h2>
+<p>Vault Bridge treats the user's Obsidian vault as a live workspace. Files are modified carefully, with complete rollback capability and idempotent re-processing.</p>
+
+<h3>Processing Pipeline</h3>
+<div class="flow-list">
+  <div class="flow-step">
+    <div class="flow-marker">1</div>
+    <div class="flow-connector"></div>
+    <div class="flow-content">
+      <h4>Read &amp; Hash</h4>
+      <p>Download note from Dropbox. Compute SHA-256 of entire file. If hash matches <code>notes.content_hash</code>, skip (no changes since last run).</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-marker">2</div>
+    <div class="flow-connector"></div>
+    <div class="flow-content">
+      <h4>Snapshot Frontmatter</h4>
+      <p>Parse existing YAML frontmatter. Store the raw text in <code>notes.original_frontmatter</code> before any modifications (first run only; subsequent runs preserve the original snapshot).</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-marker">3</div>
+    <div class="flow-connector"></div>
+    <div class="flow-content">
+      <h4>Claude API Analysis</h4>
+      <p>Send note content to Claude API with a structured prompt. Receive tags, category, summary, language, confidence, and wikilink suggestions as JSON.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-marker">4</div>
+    <div class="flow-connector"></div>
+    <div class="flow-content">
+      <h4>Merge Frontmatter</h4>
+      <p>Merge new fields into existing frontmatter. User-created fields are preserved. New tags are appended (never replacing). Vault Bridge fields are updated.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-marker">5</div>
+    <div class="flow-connector"></div>
+    <div class="flow-content">
+      <h4>Append Links</h4>
+      <p>If wikilinks pass the confidence threshold, append or merge into the <code>## Related Notes</code> section at the end of the file. Existing links in this section are preserved.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-marker">6</div>
+    <div class="flow-connector"></div>
+    <div class="flow-content">
+      <h4>Write Back</h4>
+      <p>Upload modified file to Dropbox via API. Update <code>content_hash</code> and <code>status</code> in the database. Log to <code>processing_jobs</code>.</p>
+    </div>
+  </div>
+</div>
+
+<h3>Safety Guarantees</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Guarantee</th>
+        <th>Implementation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Original content untouched</td>
+        <td>Only frontmatter (between <code>---</code> delimiters) and the appended <code>## Related Notes</code> section are written. Everything between is byte-identical.</td>
+      </tr>
+      <tr>
+        <td>Idempotent re-processing</td>
+        <td>Content hash comparison skips unchanged notes. Re-running on a changed note merges into the existing Vault Bridge fields rather than duplicating.</td>
+      </tr>
+      <tr>
+        <td>Rollback capability</td>
+        <td><code>notes.original_frontmatter</code> stores the pre-processing frontmatter verbatim. A rollback restores this and strips the <code>## Related Notes</code> section.</td>
+      </tr>
+      <tr>
+        <td>No broken links</td>
+        <td>Wikilinks reference only notes that exist in the vault at processing time. Orphaned links are cleaned up on subsequent runs.</td>
+      </tr>
+      <tr>
+        <td>Tag preservation</td>
+        <td>User-created tags are never removed. Vault Bridge tags are merged in. Tag de-duplication is case-insensitive.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Rollback Command</h3>
+<pre><code><span class="cmt">-- Restore original frontmatter for a single note</span>
+<span class="kw">SELECT</span> original_frontmatter
+<span class="kw">FROM</span> notes
+<span class="kw">WHERE</span> id = <span class="str">'&lt;note-uuid&gt;'</span>;
+
+<span class="cmt">-- The application then:</span>
+<span class="cmt">-- 1. Downloads the current file from Dropbox</span>
+<span class="cmt">-- 2. Replaces frontmatter with original_frontmatter</span>
+<span class="cmt">-- 3. Strips the ## Related Notes section</span>
+<span class="cmt">-- 4. Uploads the restored file</span>
+<span class="cmt">-- 5. Resets notes.status to 'pending'</span></code></pre>
+
+<div class="callout">
+  <strong>Dropbox versioning</strong> provides an additional safety net. Dropbox retains file history for 30 days (or 180 days on Professional plans), so even if the rollback store is lost, the pre-processing file can be recovered from Dropbox's version history.
+</div>
+
+</div>
